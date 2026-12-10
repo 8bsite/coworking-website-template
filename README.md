@@ -1,6 +1,6 @@
 # Free HTML coworking website template with scroll animations and no libraries
 
-Coworking website template: a one-page site for a coworking space whose floors differ by noise, with a weekday schedule, house rules, member profiles, three priced plans and a tour request form. Nested colour bands, like contour lines, mark each level in orange, blue and violet. Its scroll motion runs on CSS with no libraries, in one file of about 53 KB gzipped that Claude Code, Cursor or Codex can adapt.
+Of the free coworking website templates here, this one is a one-page site for a coworking space whose floors differ by noise, with a weekday schedule, house rules, members, three priced plans and a tour form. Nested colour bands, like contour lines, mark each level in orange, blue and violet. The floors come alive through plain CSS, in one library-free file of about 53 KB gzipped that Claude Code, Cursor or Codex can adapt.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,14 +27,14 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make it the site for <my workspace: name, city and address, the levels with the sound rule of each, opening hours, day pass and membership prices with currency, weekly events, how people book a tour>. Replace first the brand name, the level names, the four rooms and the plan prices. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script in the head, the section ids, the data-8b-section, data-8b-motion, data-8b-split and data-8b-items attributes, m-well__band on every band group; set the footer wordmark's --len to its length; add no animation library. Never invent prices, hours or contacts; ask me.
 ```
 
-As a coworking website template for Claude Code, Cursor or Codex it suits vibe coding that starts with questions: the agent needs the address, phone and hours, what each plan costs and in which currency, and how many seats, carrels or booths exist. It must invent none of it. The demo shows euro prices beside a Leeds address, so settle on one currency. Rename the brand in any letter case, set the footer wordmark's --len to the new name's length and rewrite the three level rules. Keep the ids, the data-8b-section and data-8b-motion attributes and the classes AGENTS.md lists. A redrawn colour field keeps m-well__band on each band group.
+Handed to Claude Code, Cursor or Codex as a coworking website template, it suits vibe coding that opens with questions about your space: the agent must ask for the address, phone, opening hours, each plan's price and currency, and the number of seats, carrels or booths, and invent none. The demo pairs euro prices with a Leeds address, so pick one currency. Rename the brand in any letter case, give the footer wordmark's --len the length of the new name and rewrite the three level rules. Do not touch the ids; every class named in AGENTS.md stays, and so does each data-8b-section attribute, alongside data-8b-motion. A redrawn colour field keeps m-well__band on every band group.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=coworking-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
 - **Navigation**: top bar: wordmark, section links, Book a day button; phone menu overlay.
-- **Work at your own depth.**: two screens: headline over a huge colour field with a figure on its edge, then a statement and three anchors on the field's colour. Mouse wheel scrolling is smoothed page-wide. On load the bands unfold and then breathe on a loop; tied to scroll, they swell around the core until deep blue fills the screen, the figure shrinking into the field.
+- **Work at your own depth.**: two screens: headline over a huge colour field with a figure on its edge, then a statement and three anchors on the field's colour. The wheel glides across the whole page instead of stepping. When the page opens the bands unfold and then breathe on a loop; tied to scroll, they swell around the core until deep blue fills the screen, the figure shrinking into the field.
 - **Three depths. Pick one each morning.**: three hanging posters, one per zone or level, each with its own colour field, photo and caption (demo: the three floors). Section headings rise line by line throughout. Tied to scroll, the three posters lower on their wires and swing as their bands appear.
 - **The building has a day of its own.**: daily schedule beside a sticky colour dial (demo: a weekday from 7:30 to 21:00). As you read the schedule, the sticky dial's bands shift by depth and turn orange, blue, violet, then orange; other rows dim.
 - **Rooms, in order of descent.**: list of rooms indented by level, each with a small hanging photo. Each small print swings on its clips and settles with an elastic bounce as it scrolls into view.
@@ -65,17 +65,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=cowor
 ## Questions
 
 **Does the tour request form send anything?**  
-No. As shipped, it checks that the name is filled and the email looks like an address, shows a thank-you line, clears the fields and sends nothing. Wire it to Formspree or, on Netlify, to Netlify Forms; with no form service, remove the form and its script and keep the email link. The thank-you line promises a reply within a day, so match it to your real response time.
+No. As shipped it checks only that a name is typed and the email looks valid, shows a thank-you line, empties the fields and sends nothing. To make it live, hook it to Formspree, or to Netlify Forms on Netlify. With no form service, delete the form and its code but leave the email link. Its thank-you line promises a reply within a day, so make that true.
 
 **Can this coworking website template take payments or bookings?**  
 No. There is no checkout, availability calendar or member login. The Book a day button in the bar and the Book a day pass button on the first screen link to the plans section, while the three plan buttons and the Save a seat links go to the visit section. Point each at your booking tool or checkout address.
 
 **Is there a coworking website design prompt I can paste into an AI tool?**  
-Yes, a full one sits below on this page. Paste it into Lovable, v0 or Bolt to build from scratch, or into Claude Code, Codex or Cursor; Base44 can take [the demo address as a starting point](https://8b.com/templates/for-base44/). To start from this file instead, put index.html and AGENTS.md in a new folder, open it in the agent and paste the short prompt. Pass the files, not a link.
+Yes, a full one sits below on this page. Paste it into Lovable, v0 or Bolt to build from scratch, or into Claude Code, Codex or Cursor; Base44 can take [the demo address as a starting point](https://8b.com/templates/for-base44/). To work from this file instead, copy index.html and AGENTS.md to a fresh directory, aim the agent at it and give it the short prompt. Hand over the files, not a link.
 
 ## Is it the right base?
 
-Choose it when you sell how each floor sounds: a roof for calls, a long room for low voices, sealed booths for silence. This is the light build, with the same look and scroll behaviour, no animation library and no script from a CDN: about 53 KB of code gzipped in one file, against 98 KB and four extra requests for the GSAP version. For a programme-led club, the [members' club](https://8b.com/templates/softlife/) template is closer. Booking is thin: as a coworking space website template it offers a tour request form and buttons you point elsewhere, with no availability calendar, checkout or member login.
+Choose it when you sell how each floor sounds: a roof for calls, a long room for low voices, sealed booths for silence. What you get here is the lighter build. It looks and scrolls the same as the GSAP one but needs no animation library and loads nothing from a CDN, weighing about 53 KB gzipped in one file, while the GSAP edition comes to 98 KB plus four more requests. For a programme-led club, the [members' club](https://8b.com/templates/softlife/) template is closer. Booking is thin: as a coworking space website template it offers a tour request form and buttons you point elsewhere, with no availability calendar, checkout or member login.
 
 ## Before you publish
 
@@ -84,7 +84,7 @@ Choose it when you sell how each floor sounds: a roof for calls, a long room for
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 188 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout, while any load-in or looping animation still plays; with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 183 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 154 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

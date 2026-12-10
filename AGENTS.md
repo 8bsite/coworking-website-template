@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.nav__close` `.nav__overlay`
-  - `section-script:visit`: `.visit__form` `.visit__status` `data-sent` `data-missing`
-  - `scene-script:opening-fall`: `.opening__stage` `.opening__well` `.m-well__band` `.opening__figure`
-  - `scene-script:day-dial`: `.day__list` `.day__row`
-  - `scene-script:rules-dig`: `.rules__row`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Isoline` is 7.
 - The colour fields, posters, dial, rules well and contour map are SVG and CSS, not images: the three depth colours (orange, blue, violet) come from the :root colour variables, so recolour them there.
 - The scene scripts read `.opening__stage`, `.opening__well`, `.m-well__band` and `.opening__figure` (opening), `.day__list` and `.day__row` (day) and `.rules__row` (rules): keep these classes.
@@ -34,7 +28,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a day (nav) and Book a day pass (opening): now #plans; owner's target: your booking or day-pass URL (or keep #plans).
 - Plan buttons (Book a day, Become a member, Ask about a carrel): now #visit; owner's target: the booking, checkout or membership sign-up URL of each plan.
 - Save a seat on each evening talk: now #visit; owner's target: the RSVP or ticket URL of each event.
-- The form in `#visit` (fields `name`, `email`, `day`, `project`, `level`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `day`, `project`, `level`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Isoline (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (13, Unsplash: opening 1, depths 3, rooms 4, members 4, evenings 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.
