@@ -114,6 +114,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-2); font-size: 1.0625rem; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -206,7 +211,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 <style data-8b-part="section:navigation">
 @layer sections {
 #navigation { position: fixed; z-index: 30; inset: 0 0 auto; background: var(--color-1); border-bottom: 1px solid color-mix(in oklab, var(--color-2) 12%, transparent); transition: translate .45s cubic-bezier(.3,.7,.2,1); }
-#navigation[data-hidden] { translate: 0 -105%; }
+:root #navigation:where(#navigation[data-8b-hidden]) { translate: 0 -105%; }
 #navigation .nav__bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.25rem; }
 #navigation .nav__brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--font-1); font-weight: 600; font-size: 1.45rem; letter-spacing: -.03em; }
 #navigation .nav__mark { width: 1.9rem; height: 1.9rem; }
@@ -215,7 +220,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #navigation .nav__cta { display: none; min-height: 2.6rem; padding: .5rem 1.15rem; font-size: .95rem; }
 #navigation .nav__menu { width: 2.75rem; height: 2.75rem; }
 #navigation .nav__overlay { position: fixed; inset: 0; z-index: 40; display: none; flex-direction: column; gap: 2rem; padding: 1.25rem 1.25rem 2rem; background: var(--color-1); overflow-y: auto; }
-#navigation .nav__overlay[data-open] { display: flex; }
+:root #navigation .nav__overlay:where(:root:has(#nav-overlay:popover-open) #nav-overlay) { display: flex; }
 #navigation .nav__overlay-top { display: flex; justify-content: space-between; align-items: center; }
 #navigation .nav__overlay-links { display: grid; gap: .4rem; }
 #navigation .nav__overlay-links a { font-family: var(--font-1); font-size: 2.4rem; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; text-decoration: none; }
@@ -227,6 +232,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #navigation .nav__menu { display: none; }
 }
 }
+@layer sections {
+#navigation #nav-overlay[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #navigation :where(#nav-overlay[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -257,11 +266,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #opening .opening__actions { margin-top: 1.3rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #opening .opening__well .m-well__band { animation: opening-unfold .9s cubic-bezier(.16,.8,.24,1) calc((1 - var(--well-d)) * .25s) backwards, opening-breathe 6s ease-in-out calc(1.2s + var(--well-d) * 1.8s) infinite; }
-  #opening[data-offscreen] .opening__well .m-well__band { animation-play-state: paused; }
-  #opening .opening__figure { animation: opening-settle 1s cubic-bezier(.2,.75,.2,1) backwards; }
-  #opening .opening__title { animation: opening-lift .9s cubic-bezier(.2,.75,.2,1) backwards; }
-  #opening .opening__lede, #opening .opening__actions { animation: opening-arrive .8s cubic-bezier(.2,.75,.2,1) .2s backwards; }
   @keyframes opening-unfold { from { scale: .82; } }
   @keyframes opening-breathe { 50% { scale: 1.055; } }
   @keyframes opening-settle { from { scale: 1.06; } }
@@ -308,7 +312,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #day .day__well { width: min(100%, 76vh); height: auto; aspect-ratio: 1; }
 #day .day__head { display: grid; gap: 1.3rem; margin-bottom: 3.5rem; }
 #day .day__head p { color: var(--color-3); }
-#day .day__list { display: grid; }
+#day .day__list { display: grid; position: relative; }
+#day .day__mark { position: absolute; left: 0; top: calc(100% * var(--i) / var(--n)); width: 1px; height: 1px; pointer-events: none; }
 #day .day__row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.2rem; padding-block: 2rem; border-top: 1px solid color-mix(in oklab, var(--color-2) 18%, transparent); }
 #day .day__time { font-family: var(--font-1); font-size: 1.6rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
 #day .day__body { display: grid; gap: .5rem; justify-items: start; }
@@ -358,7 +363,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #rules .rules__stage { position: relative; }
 #rules .rules__strata { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-rows: repeat(9, 1fr); pointer-events: none; }
 #rules .rules__row { position: relative; display: flex; justify-content: space-between; }
-#rules .rules__half { width: calc((1 - var(--rules-open)) * 50%); height: 100%; }
+#rules .rules__strata { --rules-share: .5; }
+#rules .rules__half { width: calc((1 - var(--rules-open)) * var(--rules-share) * 100%); height: 100%; }
 #rules .rules__row:nth-child(1) .rules__half { background: var(--color-8); }
 #rules .rules__row:nth-child(2) .rules__half { background: color-mix(in oklab, var(--color-9) 50%, var(--color-8)); }
 #rules .rules__row:nth-child(3) .rules__half { background: var(--color-9); }
@@ -378,7 +384,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #rules .rules__rule:nth-child(3) p.m-text { max-width: 14vw; }
 @media (max-width: 759px) {
   #rules { padding-block: 5rem 4rem; }
-  #rules .rules__half { width: calc((1 - var(--rules-open)) * 34%); }
+  #rules .rules__strata { --rules-share: .34; }
   #rules .rules__rule { min-height: 30vh; }
   #rules .rules__rule:nth-child(1) .m-text-6, #rules .rules__rule:nth-child(1) p.m-text { max-width: 60vw; }
   #rules .rules__rule:nth-child(2) .m-text-6, #rules .rules__rule:nth-child(2) p.m-text { max-width: 54vw; }
@@ -532,73 +538,122 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #footer :focus-visible { outline-color: var(--color-4); }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --motion-ripple-g { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); --ease-0ba1a6: linear(0, 0.1025, 0.2299, 0.3724, 0.5211, 0.6681, 0.8069, 0.9326, 1.0413, 1.1308, 1.2001, 1.2492, 1.279, 1.2913, 1.2882, 1.2724, 1.2466, 1.2136, 1.176, 1.1363, 1.0967, 1.0589, 1.0245, 0.9944, 0.9693, 0.9497, 0.9354, 0.9264, 0.9223, 0.9223, 0.9259, 0.9324, 0.9409, 0.9508, 0.9613, 0.972, 0.9822, 0.9917, 1, 1.007, 1.0126, 1.0167, 1.0193, 1.0207, 1.0209, 1.0201, 1.0185, 1.0163, 1.0137, 1.0109, 1.0081, 1.0053, 1.0027, 1.0004, 0.9985, 0.9969, 0.9957, 0.9949, 0.9945, 0.9944, 0.9946, 0.9949, 0.9955, 0.9962, 0.9969, 0.9977, 0.9984, 0.9991, 0.9998, 1.0003, 1.0008, 1.0011, 1.0013, 1.0015, 1.0015, 1.0015, 1.0014, 1.0012, 1.0011, 1.0009, 1); --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] [data-8b-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"].is-in .line__in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="hang"] { animation-name: motion-hang-rotate; animation-duration: 1.8s; animation-delay: 0s; animation-timing-function: var(--ease-0ba1a6); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="hang"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="step"] > span { animation-name: motion-step-span-scale; animation-duration: 0.35s; animation-delay: calc(0s + 0.14s * var(--i)); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; transform: none; transform-origin: 50% 100%; }
-[data-8b-live] [data-8b-motion~="step"].is-in > span { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="ripple"] path { animation-name: motion-ripple; animation-duration: 0.9s; animation-delay: calc(var(--motion-ripple-at, 0s) + var(--motion-ripple-span, 0.405s) * (1 - var(--well-d, 0))); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; transform-box: fill-box; transform-origin: 50% 50%; }
-[data-8b-live] [data-8b-motion~="ripple"].is-in path { animation-play-state: running; }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); --ease-42f4ce: linear(0, 0.0374 0.5%, 0.0797 1%, 0.1263 1.5%, 0.1871 2.1%, 0.252 2.7%, 0.32 3.3%, 0.6275 5.9%, 0.708 6.6%, 0.7746 7.2%, 0.8488 7.9%, 0.9087 8.5%, 0.9738 9.2%, 1.0251 9.8%, 1.0569 10.2%, 1.0868 10.6%, 1.134 11.3%, 1.1748 12%, 1.2093 12.7%, 1.2374 13.4%, 1.2594 14.1%, 1.2755 14.8%, 1.287 15.6%, 1.2917 16.4%, 1.2896 17.3%, 1.2807 18.2%, 1.2661 19.1%, 1.2466 20%, 1.2178 21.1%, 1.1822 22.3%, 1.0998 24.9%, 1.0604 26.2%, 1.0245 27.5%, 0.9955 28.7%, 0.9675 30.1%, 0.9464 31.5%, 0.932 32.9%, 0.9237 34.4%, 0.9219 35.3%, 0.9222 36.2%, 0.9287 38.1%, 0.9424 40.2%, 0.983 45.1%, 1 47.5%, 1.0133 50.2%, 1.02 53%, 1.0209 54.9%, 1.0191 57.1%, 1.0003 66.3%, 0.9948 71.5%, 0.9948 76%, 1.0012 89.4%, 1); --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+[data-8b-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in .line__in { animation-play-state: running; }
+[data-8b-motion~="hang"] { animation-name: motion-hang-rotate; animation-duration: 1.8s; animation-delay: 0s; animation-timing-function: var(--ease-42f4ce); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="hang"].is-in { animation-play-state: running; }
+[data-8b-motion~="step"] > span { animation-name: motion-step-span-scale; animation-duration: 0.35s; animation-delay: calc(0s + 0.14s * var(--i)); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; transform: none; transform-origin: 50% 100%; }
+[data-8b-motion~="step"].is-in > span { animation-play-state: running; }
+[data-8b-motion~="mark"] { visibility: hidden; }
+/* ripple: every path of the element opens from 15% and transparent around its own centre, the last path first (the core), .045s apart in reverse source order. A path's place from the end is its own from the end in its group plus, for a field drawn as several groups, the later groups counted at its own group's size. */
+[data-8b-motion~="ripple"] g { --motion-ripple-g: calc(sibling-count() - sibling-index()); }
+[data-8b-motion~="ripple"] path { animation-name: motion-ripple; animation-duration: .9s; animation-delay: calc(.045s * (sibling-count() - sibling-index() + var(--motion-ripple-g) * sibling-count())); animation-timing-function: cubic-bezier(.3333, 1, .6667, 1); animation-fill-mode: both; animation-play-state: paused; transform-box: fill-box; transform-origin: 50% 50%; }
+[data-8b-motion~="ripple"].is-in path { animation-play-state: running; }
+@keyframes motion-ripple { from { scale: .15; opacity: 0; } }
 @keyframes motion-rise-line-in-translate { 0% { translate: 0px calc(110% + 0.132em); } 100% { translate: 0px 0px; } }
 @keyframes motion-hang-rotate { 0% { rotate: -7deg; } 100% { rotate: 0deg; } }
 @keyframes motion-step-span-scale { 0% { scale: 1 0; } 100% { scale: 1; } }
-@keyframes motion-ripple { 0% { scale: 0.15; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+}
 }
 </style>
-<style data-8b-part="scene:opening-fall">
+<style data-8b-part="scene:opening-fall" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .opening__well .m-well__band { animation: opening-unfold .9s cubic-bezier(.16,.8,.24,1) calc((1 - var(--well-d)) * .25s) backwards, opening-breathe 6s ease-in-out calc(1.2s + var(--well-d) * 1.8s) infinite; }
+  #opening .opening__figure { animation: opening-settle 1s cubic-bezier(.2,.75,.2,1) backwards; }
+  #opening .opening__title { animation: opening-lift .9s cubic-bezier(.2,.75,.2,1) backwards; }
+  #opening .opening__lede, #opening .opening__actions { animation: opening-arrive .8s cubic-bezier(.2,.75,.2,1) .2s backwards; }
+}
 @layer scenes {
-@property --opening-p { syntax: '<number>'; inherits: false; initial-value: 0; }
-@property --opening-on { syntax: '<number>'; inherits: false; initial-value: 1; }
-[data-8b-live] { --ease-power3-in: linear(0, 0, 0, 0, 0.0001, 0.0002, 0.0005, 0.0009, 0.0016, 0.0026, 0.0039, 0.0057, 0.0081, 0.0112, 0.015, 0.0198, 0.0256, 0.0326, 0.041, 0.0509, 0.0625, 0.076, 0.0915, 0.1093, 0.1296, 0.1526, 0.1785, 0.2076, 0.2401, 0.2763, 0.3164, 0.3608, 0.4096, 0.4632, 0.522, 0.5862, 0.6561, 0.7321, 0.8145, 0.9037, 1); }
-[data-8b-live] #opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #opening .opening__well .m-well__band > path { transform-box: view-box; transform-origin: var(--opening-ox, 77%) var(--opening-oy, 36.4%); scale: calc(1 + (var(--opening-reach, 1) - 1) * pow(var(--well-d), 2.4) * var(--opening-p) * var(--opening-on)); rotate: calc(-16deg * var(--well-d) * var(--opening-p) * var(--opening-on)); animation-name: opening-fall-open, opening-fall-rest; animation-timeline: --opening-t1; animation-range: cover 100vh cover calc(72.549% - 45.098vh), cover calc(76.4706% - 52.9412vh) cover calc(76.4706% - 52.9412vh + 1px); animation-timing-function: var(--ease-power3-in), linear; animation-fill-mode: both; }
-[data-8b-live] #opening .opening__well .m-well__band:last-of-type > path { animation-name: opening-fall-open; }
-[data-8b-live] #opening .opening__figure-move { animation-name: opening-fall-figure, opening-fall-fade; animation-timeline: --opening-t1; animation-range: cover 100vh cover calc(49.0196% + 1.9608vh), cover calc(43.1373% + 13.7255vh) cover calc(54.902% - 9.8039vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333), linear; animation-fill-mode: both; }
-[data-8b-live] #opening .opening__copy { animation-name: opening-fall-lift, opening-fall-fade; animation-timeline: --opening-t1; animation-range: cover calc(3.9216% + 92.1569vh) cover calc(37.2549% + 25.4902vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
-[data-8b-live] #opening .opening__second [data-line] { animation-name: opening-fall-line; animation-timeline: --opening-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
-[data-8b-live] #opening .opening__statement { animation-range: cover calc(68.6275% - 37.2549vh) cover calc(88.2353% - 76.4706vh); }
-[data-8b-live] #opening .opening__note { animation-range: cover calc(74.5098% - 49.0196vh) cover calc(94.1176% - 88.2353vh); }
-[data-8b-live] #opening .opening__depths { animation-range: cover calc(80.3922% - 60.7843vh) cover calc(100% - 100vh); }
-[data-8b-live] #manifesto { animation-name: opening-fall-ground; animation-timeline: --opening-t1; animation-range: cover calc(72.549% - 45.098vh) cover calc(75.4902% - 50.9804vh); animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes opening-fall-open { 0% { --opening-p: 0; } 100% { --opening-p: 1; } }
-@keyframes opening-fall-rest { 0% { --opening-on: 1; } 100% { --opening-on: 0; } }
-@keyframes opening-fall-figure { 0% { translate: 0px 0px; scale: 1; } 100% { translate: var(--opening-fx, 0px) var(--opening-fy, 0px); scale: 0.22; } }
-@keyframes opening-fall-fade { 0% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes opening-fall-lift { 0% { translate: 0px 0px; } 100% { translate: 0px -16vh; } }
-@keyframes opening-fall-line { 0% { translate: 0px 70px; opacity: 0; } 100% { translate: 0px 0px; opacity: 1; } }
-@keyframes opening-fall-ground { 0% { background-color: transparent; } 100% { background-color: var(--color-7); } }
+  /* One timeline: the section from its top at the top of the view to its bottom at the bottom (GSAP's start 'top top', end 'bottom bottom'); the original timeline is 1.02 long, so a time t sits at t / 1.02 of the contain range. */
+  #opening {
+    view-timeline: --opening-fall block;
+    /* The well's box as section:opening lays it out (width capped by the stage), its viewBox (1000 x 1100, slice) scale k, and the core's centre in the stage: the core's bbox centre is 777.956 385.939 in user units. */
+    --opening-k: max(64vw / 1000, 120vh / 1100);
+    --opening-cx: calc(74vw + 277.956 * var(--opening-k));
+    --opening-cy: calc(50vh - 164.061 * var(--opening-k));
+    /* The centre of .opening__figure, the holder the figure travels from. */
+    --opening-hx: calc(39vw + 25.6vh);
+    --opening-hy: 68vh;
+  }
+  @media (max-width: 759px) {
+    #opening {
+      --opening-k: max(100vw / 1000, 60vh / 1100);
+      --opening-cx: calc(64vw + 277.956 * var(--opening-k));
+      --opening-cy: calc(31vh - 164.061 * var(--opening-k));
+      --opening-hx: 12.4vh;
+      --opening-hy: 36.5vh;
+    }
+  }
+  #opening {
+    /* How far the farthest corner of the stage lies from the core, over 0.42 of the core's smaller side: the scale at which the core covers the screen, with 8% to spare. */
+    --opening-reach: max(hypot(var(--opening-cx), var(--opening-cy)), hypot(100vw - var(--opening-cx), var(--opening-cy)), hypot(var(--opening-cx), 100vh - var(--opening-cy)), hypot(100vw - var(--opening-cx), 100vh - var(--opening-cy)));
+    --opening-cover: calc(var(--opening-reach) / (50.7661 * var(--opening-k)) * 1.08);
+  }
+  /* Bands open around the core's centre at rates that grow with depth; all but the core return to rest behind the cover. */
+  #opening .opening__well .m-well__band path {
+    --opening-s: calc(1 + (var(--opening-cover) - 1) * pow(var(--well-d), 2.4));
+    transform-box: view-box; transform-origin: 777.956px 385.939px;
+    animation: opening-band linear both; animation-timeline: --opening-fall; animation-range: contain 0% contain 76.4706%;
+  }
+  #opening .opening__well .m-well__band:last-child path { animation-name: opening-core; animation-range: contain 0% contain 72.549%; }
+  @keyframes opening-band { 0% { scale: 1; rotate: 0deg; animation-timing-function: linear(0, 0.0006 15.7%, 0.0039 25%, 0.0117 32.9%, 0.0248 39.7%, 0.0342 43%, 0.0456 46.2%, 0.0591 49.3%, 0.0742 52.2%, 0.0915 55%, 0.1116 57.8%, 0.1331 60.4%, 0.1575 63%, 0.1863 65.7%, 0.2176 68.3%, 0.2527 70.9%, 0.2903 73.4%, 0.3301 75.8%, 0.374 78.2%, 0.422 80.6%, 0.4723 82.9%, 0.5269 85.2%, 0.5835 87.4%, 0.6445 89.6%, 0.7071 91.7%, 0.7741 93.8%, 0.8458 95.9%, 0.9224 98%, 1); } 94.8718% { scale: var(--opening-s); rotate: calc(-16deg * var(--well-d)); animation-timing-function: linear; } 99.8% { scale: var(--opening-s); rotate: calc(-16deg * var(--well-d)); } 100% { scale: 1; rotate: 0deg; } }
+  @keyframes opening-core { 0% { scale: 1; rotate: 0deg; animation-timing-function: linear(0, 0.0006 15.7%, 0.0039 25%, 0.0117 32.9%, 0.0248 39.7%, 0.0342 43%, 0.0456 46.2%, 0.0591 49.3%, 0.0742 52.2%, 0.0915 55%, 0.1116 57.8%, 0.1331 60.4%, 0.1575 63%, 0.1863 65.7%, 0.2176 68.3%, 0.2527 70.9%, 0.2903 73.4%, 0.3301 75.8%, 0.374 78.2%, 0.422 80.6%, 0.4723 82.9%, 0.5269 85.2%, 0.5835 87.4%, 0.6445 89.6%, 0.7071 91.7%, 0.7741 93.8%, 0.8458 95.9%, 0.9224 98%, 1); } 100% { scale: var(--opening-s); rotate: calc(-16deg * var(--well-d)); } }
+  /* The figure shrinks toward the core and is swallowed. */
+  #opening .opening__figure-move {
+    animation: opening-figure-fall cubic-bezier(.3333, 0, .6667, .3333) both, opening-figure-fade linear both;
+    animation-timeline: --opening-fall, --opening-fall; animation-range: contain 0% contain 49.0196%, contain 43.1373% contain 54.902%;
+  }
+  @keyframes opening-figure-fall { to { translate: calc((var(--opening-cx) - var(--opening-hx)) * .8) calc((var(--opening-cy) - var(--opening-hy)) * .8); scale: .22; } }
+  @keyframes opening-figure-fade { to { opacity: 0; } }
+  /* The first screen's copy lifts and fades as the field floods. */
+  #opening .opening__copy { animation: opening-copy-lift cubic-bezier(.3333, 0, .6667, .3333) both; animation-timeline: --opening-fall; animation-range: contain 3.9216% contain 37.2549%; }
+  @keyframes opening-copy-lift { to { translate: 0 -16vh; opacity: 0; } }
+  /* The second screen's ground stays clear until the core covers the screen. */
+  #opening .opening__second { animation: opening-ground linear both; animation-timeline: --opening-fall; animation-range: contain 72.549% contain 75.4902%; }
+  @keyframes opening-ground { from { background-color: transparent; } }
+  /* Its lines rise one after another (0.06 of the timeline apart). */
+  #opening .opening__second [data-line] {
+    --opening-line: calc(sibling-index() - 1);
+    animation: opening-line-rise cubic-bezier(.3333, 1, .6667, 1) both; animation-timeline: --opening-fall;
+    animation-range: contain calc(68.6275% + 5.8824% * var(--opening-line)) contain calc(88.2353% + 5.8824% * var(--opening-line));
+  }
+  @keyframes opening-line-rise { from { translate: 0 70px; opacity: 0; } }
+}
 }
 </style>
-<style data-8b-part="scene:depths-lower">
+<style data-8b-part="scene:depths-lower" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power1-inout: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); }
-[data-8b-live] #depths .depths__list > .depths__item > .depths__hang { animation-fill-mode: both; transform: none; }
-[data-8b-live] #depths .depths__list > .depths__item > .depths__hang > .m-print { animation-timing-function: linear; animation-fill-mode: both; transform: none; transform-origin: 50% 0%; }
-[data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(3), :nth-of-type(4)) > path, [data-8b-live] #depths .m-well > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10)) > path, [data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(14)) > path, [data-8b-live] #depths .m-well-3 > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8)) > path, [data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(12), :nth-of-type(13)) > path, [data-8b-live] #depths .m-well > g:is(:nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path, [data-8b-live] #depths .m-well-3 > g:is(:nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-name: depths-g-m-well-band-path-opacity; }
-[data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(3), :nth-of-type(4)) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well > g:nth-of-type(3) > path { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-2 > g:nth-of-type(5) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well > g:nth-of-type(4) > path, [data-8b-live] #depths .m-well-3 > g:nth-of-type(3) > path { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-2 > g:nth-of-type(6) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well > g:nth-of-type(5) > path { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-2 > g:nth-of-type(7) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-3 > g:nth-of-type(4) > path { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-2 > g:nth-of-type(8) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well > g:nth-of-type(6) > path, [data-8b-live] #depths .m-well-3 > g:nth-of-type(5) > path { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-2 > g:nth-of-type(9) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well > g:nth-of-type(7) > path { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-2 > g:nth-of-type(10) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-3 > g:nth-of-type(6) > path, [data-8b-live] #depths .m-well > g:nth-of-type(8) > path { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-2 > g:nth-of-type(11) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-3 > g:nth-of-type(7) > path, [data-8b-live] #depths .m-well > g:nth-of-type(9) > path { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(12), :nth-of-type(13)) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well > g:nth-of-type(10) > path, [data-8b-live] #depths .m-well-3 > g:nth-of-type(8) > path { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well-2 > g:nth-of-type(14) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #depths .m-well > g:is(:nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path, [data-8b-live] #depths .m-well-3 > g:is(:nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-timing-function: linear; animation-fill-mode: both; }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+#depths .depths__list > .depths__item > .depths__hang { animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; transform: none; }
+#depths .depths__list > .depths__item > .depths__hang > .m-print { animation-timing-function: linear; animation-fill-mode: both; transform: none; transform-origin: 50% 0%; }
+#depths .m-well-2 > g:is(:nth-of-type(3), :nth-of-type(4)) > path, #depths .m-well > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10)) > path, #depths .m-well-2 > g:is(:nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(14)) > path, #depths .m-well-3 > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8)) > path, #depths .m-well-2 > g:is(:nth-of-type(12), :nth-of-type(13)) > path, #depths .m-well > g:is(:nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path, #depths .m-well-3 > g:is(:nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-name: depths-g-m-well-band-path-opacity; }
+#depths .m-well-2 > g:is(:nth-of-type(3), :nth-of-type(4)) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well > g:nth-of-type(3) > path { animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-2 > g:nth-of-type(5) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well > g:nth-of-type(4) > path, #depths .m-well-3 > g:nth-of-type(3) > path { animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-2 > g:nth-of-type(6) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well > g:nth-of-type(5) > path { animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-2 > g:nth-of-type(7) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-3 > g:nth-of-type(4) > path { animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-2 > g:nth-of-type(8) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well > g:nth-of-type(6) > path, #depths .m-well-3 > g:nth-of-type(5) > path { animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-2 > g:nth-of-type(9) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well > g:nth-of-type(7) > path { animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-2 > g:nth-of-type(10) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-3 > g:nth-of-type(6) > path, #depths .m-well > g:nth-of-type(8) > path { animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-2 > g:nth-of-type(11) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-3 > g:nth-of-type(7) > path, #depths .m-well > g:nth-of-type(9) > path { animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-2 > g:is(:nth-of-type(12), :nth-of-type(13)) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well > g:nth-of-type(10) > path, #depths .m-well-3 > g:nth-of-type(8) > path { animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well-2 > g:nth-of-type(14) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#depths .m-well > g:is(:nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path, #depths .m-well-3 > g:is(:nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-timing-function: linear; animation-fill-mode: both; }
 @keyframes depths-div-depths-hang-translate-d { 0% { translate: 0px var(--depths-div-depths-hang-translate-from-2, -10vh); } 100% { translate: 0px 0px; } }
 @keyframes depths-div-depths-hang-translate-m { 0% { translate: 0px -5vh; } 100% { translate: 0px 0px; } }
 @keyframes depths-figure-m-print-rotate-d { 0% { rotate: 0deg; } 8.02% { rotate: -0.202deg; } 16.02% { rotate: -0.794deg; } 24.02% { rotate: -1.737deg; } 33.3534% { rotate: -3.195deg; } 43.3534% { rotate: -0.273deg; } 50% { rotate: 1.8deg; } 66.6866% { rotate: -0.799deg; } 83.3334% { rotate: -0.214deg; } 96.6666% { rotate: -0.009deg; } 100% { rotate: 0deg; } }
@@ -608,199 +663,180 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes depths-figure-m-print-rotate-2-m { 0% { rotate: 0deg; } 6.6667% { rotate: 0.14deg; } 13.3333% { rotate: 0.553deg; } 21.6667% { rotate: 1.426deg; } 31.26% { rotate: 2.846deg; } 33.3433% { rotate: 3.197deg; } 43.3333% { rotate: 0.279deg; } 50.01% { rotate: -1.798deg; } 66.6767% { rotate: 0.8deg; } 85% { rotate: 0.174deg; } 100% { rotate: 0deg; } }
 @keyframes depths-figure-m-print-rotate-3 { 0% { rotate: 0deg; } 7.8714% { rotate: -0.195deg; } 14.7619% { rotate: -0.676deg; } 22.8714% { rotate: -1.582deg; } 32.1571% { rotate: -2.997deg; } 33.3476% { rotate: -3.196deg; } 44.0619% { rotate: -0.055deg; } 49.7761% { rotate: 1.73deg; } 50.4761% { rotate: 1.722deg; } 66.681% { rotate: -0.799deg; } 83.8096% { rotate: -0.203deg; } 100% { rotate: 0deg; } }
 @media (min-width: 760px) {
-  [data-8b-live] #depths .depths__wall { view-timeline: --depths-t1 block; view-timeline-inset: 0; }
-  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang, [data-8b-live] #depths .depths__list > .depths__item > .depths__hang > .m-print, [data-8b-live] #depths .m-well > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path, [data-8b-live] #depths .m-well-3 > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-timeline: --depths-t1; }
-  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang { animation-name: depths-div-depths-hang-translate-d; animation-range: cover calc(18vh - 3.6vh * var(--i) + 4% * var(--i)) cover calc(50% + 14% * var(--i) - 27vh - 12.6vh * var(--i)); animation-timing-function: var(--ease-power1-inout); }
-  [data-8b-live] #depths .depths__list > li:first-of-type > .depths__hang { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang > .m-print { animation-range: cover calc(18vh - 3.6vh * var(--i) + 4% * var(--i)) cover calc(50% + 14% * var(--i) - 27vh - 12.6vh * var(--i)); }
-  [data-8b-live] #depths .depths__list > li:nth-of-type(1) > .depths__hang > .m-print { animation-name: depths-figure-m-print-rotate-d; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(3) > path { animation-range: cover calc(4% + 14.4vh) cover calc(8% + 10.8vh); }
-  [data-8b-live] #depths .depths__list > li:nth-of-type(2) > .depths__hang > .m-print { animation-name: depths-figure-m-print-rotate-2-d; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(4) > path { animation-range: cover calc(7.1667% + 11.55vh) cover calc(11.1667% + 7.95vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(3) > path { animation-range: cover calc(8% + 10.8vh) cover calc(12% + 7.2vh); }
-  [data-8b-live] #depths .depths__list > li:nth-of-type(3) > .depths__hang > .m-print { animation-name: depths-figure-m-print-rotate-3; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(5) > path { animation-range: cover calc(10.3333% + 8.7vh) cover calc(14.3333% + 5.1vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(4) > path, [data-8b-live] #depths .m-well-3 > g:nth-of-type(3) > path { animation-range: cover calc(12% + 7.2vh) cover calc(16% + 3.6vh); }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(6) > path { animation-range: cover calc(13.5% + 5.85vh) cover calc(17.5% + 2.25vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(5) > path { animation-range: cover calc(16% + 3.6vh) cover 20%; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(7) > path { animation-range: cover calc(16.6667% + 3vh) cover calc(20.6667% - 0.6vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(4) > path { animation-range: cover calc(16.8333% + 2.85vh) cover calc(20.8333% - 0.75vh); }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(8) > path { animation-range: cover calc(19.8333% + 0.15vh) cover calc(23.8333% - 3.45vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(6) > path { animation-range: cover 20% cover calc(24% - 3.6vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(5) > path { animation-range: cover calc(21.6667% - 1.5vh) cover calc(25.6667% - 5.1vh); }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(9) > path { animation-range: cover calc(23% - 2.7vh) cover calc(27% - 6.3vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(7) > path { animation-range: cover calc(24% - 3.6vh) cover calc(28% - 7.2vh); }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(10) > path { animation-range: cover calc(26.1667% - 5.55vh) cover calc(30.1667% - 9.15vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(6) > path { animation-range: cover calc(26.5% - 5.85vh) cover calc(30.5% - 9.45vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(8) > path { animation-range: cover calc(28% - 7.2vh) cover calc(32% - 10.8vh); }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(11) > path { animation-range: cover calc(29.3333% - 8.4vh) cover calc(33.3333% - 12vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(7) > path { animation-range: cover calc(31.3333% - 10.2vh) cover calc(35.3333% - 13.8vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(9) > path { animation-range: cover calc(32% - 10.8vh) cover calc(36% - 14.4vh); }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(12) > path { animation-range: cover calc(32.5% - 11.25vh) cover calc(36.5% - 14.85vh); }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(13) > path { animation-range: cover calc(35.6667% - 14.1vh) cover calc(39.6667% - 17.7vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(10) > path { animation-range: cover calc(36% - 14.4vh) cover calc(40% - 18vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(8) > path { animation-range: cover calc(36.1667% - 14.55vh) cover calc(40.1667% - 18.15vh); }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(14) > path { animation-range: cover calc(38.8333% - 16.95vh) cover calc(42.8333% - 20.55vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(11) > path { animation-range: cover calc(40% - 18vh) cover calc(44% - 21.6vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(9) > path { animation-range: cover calc(41% - 18.9vh) cover calc(45% - 22.5vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(12) > path { animation-range: cover calc(44% - 21.6vh) cover calc(48% - 25.2vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(10) > path { animation-range: cover calc(45.8333% - 23.25vh) cover calc(49.8333% - 26.85vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(13) > path { animation-range: cover calc(48% - 25.2vh) cover calc(52% - 28.8vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(11) > path { animation-range: cover calc(50.6667% - 27.6vh) cover calc(54.6667% - 31.2vh); }
-  [data-8b-live] #depths .m-well > g:nth-of-type(14) > path { animation-range: cover calc(52% - 28.8vh) cover calc(56% - 32.4vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(12) > path { animation-range: cover calc(55.5% - 31.95vh) cover calc(59.5% - 35.55vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(13) > path { animation-range: cover calc(60.3333% - 36.3vh) cover calc(64.3333% - 39.9vh); }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(14) > path { animation-range: cover calc(65.1667% - 40.65vh) cover calc(69.1667% - 44.25vh); }
+  #depths .depths__wall { view-timeline: --depths-t1 block; view-timeline-inset: 0; }
+  #depths .depths__list > .depths__item > .depths__hang, #depths .depths__list > .depths__item > .depths__hang > .m-print, #depths .m-well > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path, #depths .m-well-3 > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-timeline: --depths-t1; }
+  #depths .depths__list > .depths__item > .depths__hang { animation-name: depths-div-depths-hang-translate-d; animation-range: cover calc(18vh - 3.6vh * var(--i) + 4% * var(--i)) cover calc(50% + 14% * var(--i) - 27vh - 12.6vh * var(--i)); }
+  #depths .depths__list > .depths__item > .depths__hang > .m-print { animation-range: cover calc(18vh - 3.6vh * var(--i) + 4% * var(--i)) cover calc(50% + 14% * var(--i) - 27vh - 12.6vh * var(--i)); }
+  #depths .depths__list > li:nth-of-type(1) > .depths__hang > .m-print { animation-name: depths-figure-m-print-rotate-d; }
+  #depths .m-well-2 > g:nth-of-type(3) > path { animation-range: cover calc(4% + 14.4vh) cover calc(8% + 10.8vh); }
+  #depths .depths__list > li:nth-of-type(2) > .depths__hang > .m-print { animation-name: depths-figure-m-print-rotate-2-d; }
+  #depths .m-well-2 > g:nth-of-type(4) > path { animation-range: cover calc(7.1667% + 11.55vh) cover calc(11.1667% + 7.95vh); }
+  #depths .m-well > g:nth-of-type(3) > path { animation-range: cover calc(8% + 10.8vh) cover calc(12% + 7.2vh); }
+  #depths .depths__list > li:nth-of-type(3) > .depths__hang > .m-print { animation-name: depths-figure-m-print-rotate-3; }
+  #depths .m-well-2 > g:nth-of-type(5) > path { animation-range: cover calc(10.3333% + 8.7vh) cover calc(14.3333% + 5.1vh); }
+  #depths .m-well > g:nth-of-type(4) > path, #depths .m-well-3 > g:nth-of-type(3) > path { animation-range: cover calc(12% + 7.2vh) cover calc(16% + 3.6vh); }
+  #depths .m-well-2 > g:nth-of-type(6) > path { animation-range: cover calc(13.5% + 5.85vh) cover calc(17.5% + 2.25vh); }
+  #depths .m-well > g:nth-of-type(5) > path { animation-range: cover calc(16% + 3.6vh) cover 20%; }
+  #depths .m-well-2 > g:nth-of-type(7) > path { animation-range: cover calc(16.6667% + 3vh) cover calc(20.6667% - 0.6vh); }
+  #depths .m-well-3 > g:nth-of-type(4) > path { animation-range: cover calc(16.8333% + 2.85vh) cover calc(20.8333% - 0.75vh); }
+  #depths .m-well-2 > g:nth-of-type(8) > path { animation-range: cover calc(19.8333% + 0.15vh) cover calc(23.8333% - 3.45vh); }
+  #depths .m-well > g:nth-of-type(6) > path { animation-range: cover 20% cover calc(24% - 3.6vh); }
+  #depths .m-well-3 > g:nth-of-type(5) > path { animation-range: cover calc(21.6667% - 1.5vh) cover calc(25.6667% - 5.1vh); }
+  #depths .m-well-2 > g:nth-of-type(9) > path { animation-range: cover calc(23% - 2.7vh) cover calc(27% - 6.3vh); }
+  #depths .m-well > g:nth-of-type(7) > path { animation-range: cover calc(24% - 3.6vh) cover calc(28% - 7.2vh); }
+  #depths .m-well-2 > g:nth-of-type(10) > path { animation-range: cover calc(26.1667% - 5.55vh) cover calc(30.1667% - 9.15vh); }
+  #depths .m-well-3 > g:nth-of-type(6) > path { animation-range: cover calc(26.5% - 5.85vh) cover calc(30.5% - 9.45vh); }
+  #depths .m-well > g:nth-of-type(8) > path { animation-range: cover calc(28% - 7.2vh) cover calc(32% - 10.8vh); }
+  #depths .m-well-2 > g:nth-of-type(11) > path { animation-range: cover calc(29.3333% - 8.4vh) cover calc(33.3333% - 12vh); }
+  #depths .m-well-3 > g:nth-of-type(7) > path { animation-range: cover calc(31.3333% - 10.2vh) cover calc(35.3333% - 13.8vh); }
+  #depths .m-well > g:nth-of-type(9) > path { animation-range: cover calc(32% - 10.8vh) cover calc(36% - 14.4vh); }
+  #depths .m-well-2 > g:nth-of-type(12) > path { animation-range: cover calc(32.5% - 11.25vh) cover calc(36.5% - 14.85vh); }
+  #depths .m-well-2 > g:nth-of-type(13) > path { animation-range: cover calc(35.6667% - 14.1vh) cover calc(39.6667% - 17.7vh); }
+  #depths .m-well > g:nth-of-type(10) > path { animation-range: cover calc(36% - 14.4vh) cover calc(40% - 18vh); }
+  #depths .m-well-3 > g:nth-of-type(8) > path { animation-range: cover calc(36.1667% - 14.55vh) cover calc(40.1667% - 18.15vh); }
+  #depths .m-well-2 > g:nth-of-type(14) > path { animation-range: cover calc(38.8333% - 16.95vh) cover calc(42.8333% - 20.55vh); }
+  #depths .m-well > g:nth-of-type(11) > path { animation-range: cover calc(40% - 18vh) cover calc(44% - 21.6vh); }
+  #depths .m-well-3 > g:nth-of-type(9) > path { animation-range: cover calc(41% - 18.9vh) cover calc(45% - 22.5vh); }
+  #depths .m-well > g:nth-of-type(12) > path { animation-range: cover calc(44% - 21.6vh) cover calc(48% - 25.2vh); }
+  #depths .m-well-3 > g:nth-of-type(10) > path { animation-range: cover calc(45.8333% - 23.25vh) cover calc(49.8333% - 26.85vh); }
+  #depths .m-well > g:nth-of-type(13) > path { animation-range: cover calc(48% - 25.2vh) cover calc(52% - 28.8vh); }
+  #depths .m-well-3 > g:nth-of-type(11) > path { animation-range: cover calc(50.6667% - 27.6vh) cover calc(54.6667% - 31.2vh); }
+  #depths .m-well > g:nth-of-type(14) > path { animation-range: cover calc(52% - 28.8vh) cover calc(56% - 32.4vh); }
+  #depths .m-well-3 > g:nth-of-type(12) > path { animation-range: cover calc(55.5% - 31.95vh) cover calc(59.5% - 35.55vh); }
+  #depths .m-well-3 > g:nth-of-type(13) > path { animation-range: cover calc(60.3333% - 36.3vh) cover calc(64.3333% - 39.9vh); }
+  #depths .m-well-3 > g:nth-of-type(14) > path { animation-range: cover calc(65.1667% - 40.65vh) cover calc(69.1667% - 44.25vh); }
 }
 @media (max-width: 759px) {
-  [data-8b-live] #depths .depths__wall { overflow-x: clip; overflow-y: clip; }
-  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang { animation-name: depths-div-depths-hang-translate-m; animation-range: cover 5vh cover 65vh; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang > .m-print { view-timeline-inset: 0; animation-range: cover 5vh cover 65vh; }
-  [data-8b-live] #depths .depths__list > li:nth-of-type(1) > .depths__hang > .m-print { view-timeline: --depths-t1 block; animation-name: depths-figure-m-print-rotate-m; animation-timeline: --depths-t1; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(3) > path { animation-range: cover 8vh cover 11vh; }
-  [data-8b-live] #depths .depths__list > li:nth-of-type(2) > .depths__hang > .m-print { view-timeline: --depths-t2 block; animation-name: depths-figure-m-print-rotate-2-m; animation-timeline: --depths-t2; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(4) > path { animation-range: cover 12.25vh cover 15.25vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(3) > path { animation-timeline: --depths-t2; animation-range: cover 8vh cover 11vh; }
-  [data-8b-live] #depths .depths__list > li:nth-of-type(3) > .depths__hang > .m-print { view-timeline: --depths-t3 block; animation-name: depths-figure-m-print-rotate-m; animation-timeline: --depths-t3; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(5) > path { animation-range: cover 16.5vh cover 19.5vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(4) > path { animation-timeline: --depths-t2; animation-range: cover 12.25vh cover 15.25vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(3) > path { animation-timeline: --depths-t3; animation-range: cover 8vh cover 11vh; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(6) > path { animation-range: cover 20.75vh cover 23.75vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(5) > path { animation-timeline: --depths-t2; animation-range: cover 16.5vh cover 19.5vh; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(7) > path { animation-range: cover 25vh cover 28vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(4) > path { animation-timeline: --depths-t3; animation-range: cover 12.25vh cover 15.25vh; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(8) > path { animation-range: cover 29.25vh cover 32.25vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(6) > path { animation-timeline: --depths-t2; animation-range: cover 20.75vh cover 23.75vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(5) > path { animation-timeline: --depths-t3; animation-range: cover 16.5vh cover 19.5vh; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(9) > path { animation-range: cover 33.5vh cover 36.5vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(7) > path { animation-timeline: --depths-t2; animation-range: cover 25vh cover 28vh; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(10) > path { animation-range: cover 37.75vh cover 40.75vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(6) > path { animation-timeline: --depths-t3; animation-range: cover 20.75vh cover 23.75vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(8) > path { animation-timeline: --depths-t2; animation-range: cover 29.25vh cover 32.25vh; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(11) > path { animation-range: cover 42vh cover 45vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(7) > path { animation-timeline: --depths-t3; animation-range: cover 25vh cover 28vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(9) > path { animation-timeline: --depths-t2; animation-range: cover 33.5vh cover 36.5vh; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(12) > path { animation-range: cover 46.25vh cover 49.25vh; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(13) > path { animation-range: cover 50.5vh cover 53.5vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(10) > path { animation-timeline: --depths-t2; animation-range: cover 37.75vh cover 40.75vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(8) > path { animation-timeline: --depths-t3; animation-range: cover 29.25vh cover 32.25vh; }
-  [data-8b-live] #depths .m-well-2 > g:nth-of-type(14) > path { animation-range: cover 54.75vh cover 57.75vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(11) > path { animation-timeline: --depths-t2; animation-range: cover 42vh cover 45vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(9) > path { animation-timeline: --depths-t3; animation-range: cover 33.5vh cover 36.5vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(12) > path { animation-timeline: --depths-t2; animation-range: cover 46.25vh cover 49.25vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(10) > path { animation-timeline: --depths-t3; animation-range: cover 37.75vh cover 40.75vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(13) > path { animation-timeline: --depths-t2; animation-range: cover 50.5vh cover 53.5vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(11) > path { animation-timeline: --depths-t3; animation-range: cover 42vh cover 45vh; }
-  [data-8b-live] #depths .m-well > g:nth-of-type(14) > path { animation-timeline: --depths-t2; animation-range: cover 54.75vh cover 57.75vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(12) > path { animation-timeline: --depths-t3; animation-range: cover 46.25vh cover 49.25vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(13) > path { animation-timeline: --depths-t3; animation-range: cover 50.5vh cover 53.5vh; }
-  [data-8b-live] #depths .m-well-3 > g:nth-of-type(14) > path { animation-timeline: --depths-t3; animation-range: cover 54.75vh cover 57.75vh; }
-  [data-8b-live] #depths { timeline-scope: --depths-t1, --depths-t2, --depths-t3; }
-  [data-8b-live] #depths .depths__list > li:nth-of-type(1) > .depths__hang { animation-timeline: --depths-t1; }
-  [data-8b-live] #depths .depths__list > li:nth-of-type(2) > .depths__hang { animation-timeline: --depths-t2; }
-  [data-8b-live] #depths .depths__list > li:nth-of-type(3) > .depths__hang { animation-timeline: --depths-t3; }
+  #depths .depths__wall { overflow-x: clip; overflow-y: clip; }
+  #depths .depths__list > .depths__item > .depths__hang { animation-name: depths-div-depths-hang-translate-m; animation-range: cover 5vh cover 65vh; }
+  #depths .depths__list > .depths__item > .depths__hang > .m-print { view-timeline-inset: 0; animation-range: cover 5vh cover 65vh; }
+  #depths .depths__list > li:nth-of-type(1) > .depths__hang > .m-print { view-timeline: --depths-t1 block; animation-name: depths-figure-m-print-rotate-m; animation-timeline: --depths-t1; }
+  #depths .m-well-2 > g:nth-of-type(3) > path { animation-range: cover 8vh cover 11vh; }
+  #depths .depths__list > li:nth-of-type(2) > .depths__hang > .m-print { view-timeline: --depths-t2 block; animation-name: depths-figure-m-print-rotate-2-m; animation-timeline: --depths-t2; }
+  #depths .m-well-2 > g:nth-of-type(4) > path { animation-range: cover 12.25vh cover 15.25vh; }
+  #depths .m-well > g:nth-of-type(3) > path { animation-timeline: --depths-t2; animation-range: cover 8vh cover 11vh; }
+  #depths .depths__list > li:nth-of-type(3) > .depths__hang > .m-print { view-timeline: --depths-t3 block; animation-name: depths-figure-m-print-rotate-m; animation-timeline: --depths-t3; }
+  #depths .m-well-2 > g:nth-of-type(5) > path { animation-range: cover 16.5vh cover 19.5vh; }
+  #depths .m-well > g:nth-of-type(4) > path { animation-timeline: --depths-t2; animation-range: cover 12.25vh cover 15.25vh; }
+  #depths .m-well-3 > g:nth-of-type(3) > path { animation-timeline: --depths-t3; animation-range: cover 8vh cover 11vh; }
+  #depths .m-well-2 > g:nth-of-type(6) > path { animation-range: cover 20.75vh cover 23.75vh; }
+  #depths .m-well > g:nth-of-type(5) > path { animation-timeline: --depths-t2; animation-range: cover 16.5vh cover 19.5vh; }
+  #depths .m-well-2 > g:nth-of-type(7) > path { animation-range: cover 25vh cover 28vh; }
+  #depths .m-well-3 > g:nth-of-type(4) > path { animation-timeline: --depths-t3; animation-range: cover 12.25vh cover 15.25vh; }
+  #depths .m-well-2 > g:nth-of-type(8) > path { animation-range: cover 29.25vh cover 32.25vh; }
+  #depths .m-well > g:nth-of-type(6) > path { animation-timeline: --depths-t2; animation-range: cover 20.75vh cover 23.75vh; }
+  #depths .m-well-3 > g:nth-of-type(5) > path { animation-timeline: --depths-t3; animation-range: cover 16.5vh cover 19.5vh; }
+  #depths .m-well-2 > g:nth-of-type(9) > path { animation-range: cover 33.5vh cover 36.5vh; }
+  #depths .m-well > g:nth-of-type(7) > path { animation-timeline: --depths-t2; animation-range: cover 25vh cover 28vh; }
+  #depths .m-well-2 > g:nth-of-type(10) > path { animation-range: cover 37.75vh cover 40.75vh; }
+  #depths .m-well-3 > g:nth-of-type(6) > path { animation-timeline: --depths-t3; animation-range: cover 20.75vh cover 23.75vh; }
+  #depths .m-well > g:nth-of-type(8) > path { animation-timeline: --depths-t2; animation-range: cover 29.25vh cover 32.25vh; }
+  #depths .m-well-2 > g:nth-of-type(11) > path { animation-range: cover 42vh cover 45vh; }
+  #depths .m-well-3 > g:nth-of-type(7) > path { animation-timeline: --depths-t3; animation-range: cover 25vh cover 28vh; }
+  #depths .m-well > g:nth-of-type(9) > path { animation-timeline: --depths-t2; animation-range: cover 33.5vh cover 36.5vh; }
+  #depths .m-well-2 > g:nth-of-type(12) > path { animation-range: cover 46.25vh cover 49.25vh; }
+  #depths .m-well-2 > g:nth-of-type(13) > path { animation-range: cover 50.5vh cover 53.5vh; }
+  #depths .m-well > g:nth-of-type(10) > path { animation-timeline: --depths-t2; animation-range: cover 37.75vh cover 40.75vh; }
+  #depths .m-well-3 > g:nth-of-type(8) > path { animation-timeline: --depths-t3; animation-range: cover 29.25vh cover 32.25vh; }
+  #depths .m-well-2 > g:nth-of-type(14) > path { animation-range: cover 54.75vh cover 57.75vh; }
+  #depths .m-well > g:nth-of-type(11) > path { animation-timeline: --depths-t2; animation-range: cover 42vh cover 45vh; }
+  #depths .m-well-3 > g:nth-of-type(9) > path { animation-timeline: --depths-t3; animation-range: cover 33.5vh cover 36.5vh; }
+  #depths .m-well > g:nth-of-type(12) > path { animation-timeline: --depths-t2; animation-range: cover 46.25vh cover 49.25vh; }
+  #depths .m-well-3 > g:nth-of-type(10) > path { animation-timeline: --depths-t3; animation-range: cover 37.75vh cover 40.75vh; }
+  #depths .m-well > g:nth-of-type(13) > path { animation-timeline: --depths-t2; animation-range: cover 50.5vh cover 53.5vh; }
+  #depths .m-well-3 > g:nth-of-type(11) > path { animation-timeline: --depths-t3; animation-range: cover 42vh cover 45vh; }
+  #depths .m-well > g:nth-of-type(14) > path { animation-timeline: --depths-t2; animation-range: cover 54.75vh cover 57.75vh; }
+  #depths .m-well-3 > g:nth-of-type(12) > path { animation-timeline: --depths-t3; animation-range: cover 46.25vh cover 49.25vh; }
+  #depths .m-well-3 > g:nth-of-type(13) > path { animation-timeline: --depths-t3; animation-range: cover 50.5vh cover 53.5vh; }
+  #depths .m-well-3 > g:nth-of-type(14) > path { animation-timeline: --depths-t3; animation-range: cover 54.75vh cover 57.75vh; }
+  #depths { timeline-scope: --depths-t1, --depths-t2, --depths-t3; }
+  #depths .depths__list > li:nth-of-type(1) > .depths__hang { animation-timeline: --depths-t1; }
+  #depths .depths__list > li:nth-of-type(2) > .depths__hang { animation-timeline: --depths-t2; }
+  #depths .depths__list > li:nth-of-type(3) > .depths__hang { animation-timeline: --depths-t3; }
+}
+}
+}
+</style>
+<style data-8b-part="scene:day-dial" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --day-rim { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --day-core { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #day { timeline-scope: --day-list; }
+  #day .day__list { view-timeline: --day-list block; }
+  /* The field's colours: three steps per band, Shallow → Flow → Deep → Shallow, each .22 long from s + .45 + (1 - depth) * .3. */
+  #day .day__well .m-well__band {
+    --day-lag: calc((1 - pow(var(--well-d), 1.3)) * .3);
+    --well-rim: var(--day-rim); --well-core: var(--day-core);
+    animation: day-step-0 cubic-bezier(.45, 0, .55, 1) both, day-step-1 cubic-bezier(.45, 0, .55, 1) forwards, day-step-2 cubic-bezier(.45, 0, .55, 1) forwards;
+    animation-timeline: --day-list, --day-list, --day-list;
+    animation-range: cover calc(38vh + (0 + .45 + var(--day-lag)) / 3 * (100% - 100vh)) cover calc(38vh + (0 + .67 + var(--day-lag)) / 3 * (100% - 100vh)), cover calc(38vh + (1 + .45 + var(--day-lag)) / 3 * (100% - 100vh)) cover calc(38vh + (1 + .67 + var(--day-lag)) / 3 * (100% - 100vh)), cover calc(38vh + (2 + .45 + var(--day-lag)) / 3 * (100% - 100vh)) cover calc(38vh + (2 + .67 + var(--day-lag)) / 3 * (100% - 100vh));
+  }
+  @keyframes day-step-0 { from { --day-rim: var(--color-8); --day-core: var(--color-9); } to { --day-rim: var(--color-6); --day-core: var(--color-7); } }
+  @keyframes day-step-1 { from { --day-rim: var(--color-6); --day-core: var(--color-7); } to { --day-rim: var(--color-10); --day-core: var(--color-11); } }
+  @keyframes day-step-2 { from { --day-rim: var(--color-10); --day-core: var(--color-11); } to { --day-rim: var(--color-8); --day-core: var(--color-9); } }
+  /* The deepest point travels across like the sun: in from the left and below over 0–1.2, still until 1.8, out to the right and below by 3. */
+  #day .day__well .m-well__band path {
+    animation: day-drift-x linear both, day-drift-y linear both;
+    animation-timeline: --day-list, --day-list;
+    animation-range: cover calc(38vh + (0) / 3 * (100% - 100vh)) cover calc(38vh + (3) / 3 * (100% - 100vh)), cover calc(38vh + (0) / 3 * (100% - 100vh)) cover calc(38vh + (3) / 3 * (100% - 100vh));
+  }
+  @keyframes day-drift-x { 0% { translate: calc(-190px * pow(var(--well-d), 1.3)) 0; } 40%, 60% { translate: 0 0; } 100% { translate: calc(190px * pow(var(--well-d), 1.3)) 0; } }
+  @keyframes day-drift-y { 0% { transform: translateY(calc(150px * pow(var(--well-d), 1.3))); animation-timing-function: cubic-bezier(.61, 1, .88, 1); } 40% { transform: translateY(0); } 60% { transform: translateY(0); animation-timing-function: cubic-bezier(.12, 0, .39, 0); } 100% { transform: translateY(calc(150px * pow(var(--well-d), 1.3))); } }
+  /* The hour in reading position stays full; the others dim. */
+  #day .day__row { transition: opacity .4s; }
+  #day .day__row:has(+ .day__row > .day__mark.is-in), #day .day__row:not(:first-child):not(:has(> .day__mark.is-in)) { opacity: .5; }
 }
 }
 </style>
-<style data-8b-part="scene:day-dial">
-@property --day-well-rim { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --day-well-core { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --day-x { syntax: '<number>'; inherits: false; initial-value: 0; }
-@property --day-y { syntax: '<number>'; inherits: false; initial-value: 0; }
+<style data-8b-part="scene:rules-dig" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --rules-row { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #day .day__row { transition: opacity .4s; }
-[data-8b-live] #day[data-dialing] .day__row:not([data-now]) { opacity: .5; }
-[data-8b-live] #day { timeline-scope: --day-list; }
-[data-8b-live] #day .day__list { view-timeline: --day-list block; }
-[data-8b-live] #day .day__well .m-well__band { --day-f: calc((0.45 + 0.3 * (1 - pow(var(--well-d), 1.3))) / 3); --well-rim: var(--day-well-rim); --well-core: var(--day-well-core); animation-name: day-colours; animation-timeline: --day-list; animation-range: cover calc(38vh + (100% - 100vh) * var(--day-f)) cover calc(38vh + (100% - 100vh) * (var(--day-f) + 0.74)); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #day .day__well .m-well__band > path { translate: calc(190px * pow(var(--well-d), 1.3) * var(--day-x)) calc(150px * pow(var(--well-d), 1.3) * var(--day-y)); animation-name: day-drift-x, day-drift-y; animation-timeline: --day-list; animation-range: cover 38vh cover calc(100% - 62vh); animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes day-colours {
-  0% { --day-well-rim: var(--color-8); --day-well-core: var(--color-9); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  9.9099% { --day-well-rim: var(--color-6); --day-well-core: var(--color-7); }
-  45.045% { --day-well-rim: var(--color-6); --day-well-core: var(--color-7); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  54.955% { --day-well-rim: var(--color-10); --day-well-core: var(--color-11); }
-  90.09% { --day-well-rim: var(--color-10); --day-well-core: var(--color-11); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  100% { --day-well-rim: var(--color-8); --day-well-core: var(--color-9); }
+  #rules .rules__stage { view-timeline: --rules-dig block; }
+  #rules .rules__row { --rules-row: calc(sibling-index() - 1); }
+  #rules .rules__half {
+    --rules-closed: calc((1 / (2 * (1 - var(--rules-open)) * var(--rules-share)) - 1) * 100% + 1px);
+    animation: rules-close linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1) both; animation-timeline: --rules-dig;
+    animation-range: cover calc(22vh + (.13 * var(--rules-row)) / 2.04 * (100% - 110vh)) cover calc(22vh + (.13 * var(--rules-row) + 1) / 2.04 * (100% - 110vh));
+  }
+  #rules .rules__half:last-child { animation-name: rules-close-right; }
+  @keyframes rules-close { from { translate: var(--rules-closed) 0; } }
+  @keyframes rules-close-right { from { translate: calc(-1 * var(--rules-closed)) 0; } }
 }
-@keyframes day-drift-x { 0% { --day-x: -1; } 40% { --day-x: 0; } 60% { --day-x: 0; } 100% { --day-x: 1; } }
-@keyframes day-drift-y { 0% { --day-y: 1; animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1); } 40% { --day-y: 0; } 60% { --day-y: 0; animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0); } 100% { --day-y: 1; } }
 }
 </style>
-<style data-8b-part="scene:rules-dig">
+<style data-8b-part="scene:evenings-surface" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #rules .rules__stage { view-timeline: --rules-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(-n+9) > span:nth-of-type(-n+2) { animation-timeline: --rules-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(1) > span:nth-of-type(-n+2) { animation-range: cover 22vh cover calc(49.0196% - 31.9216vh); }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(2) > span:nth-of-type(-n+2) { animation-range: cover calc(6.3725% + 14.9902vh) cover calc(55.3922% - 38.9314vh); }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(3) > span:nth-of-type(-n+2) { animation-range: cover calc(12.7451% + 7.9804vh) cover calc(61.7647% - 45.9412vh); }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(4) > span:nth-of-type(-n+2) { animation-range: cover calc(19.1176% + 0.9706vh) cover calc(68.1373% - 52.951vh); }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(5) > span:nth-of-type(-n+2) { animation-range: cover calc(25.4902% - 6.0392vh) cover calc(74.5098% - 59.9608vh); }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(6) > span:nth-of-type(-n+2) { animation-range: cover calc(31.8627% - 13.049vh) cover calc(80.8824% - 66.9706vh); }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(7) > span:nth-of-type(-n+2) { animation-range: cover calc(38.2353% - 20.0588vh) cover calc(87.2549% - 73.9804vh); }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(8) > span:nth-of-type(-n+2) { animation-range: cover calc(44.6078% - 27.0686vh) cover calc(93.6275% - 80.9902vh); }
-[data-8b-live] #rules .rules__strata > div:nth-of-type(9) > span:nth-of-type(-n+2) { animation-range: cover calc(50.9804% - 34.0784vh) cover calc(100% - 88vh); }
-[data-8b-live] #rules .rules__row > .rules__half:first-child { animation-name: rules-open-left; }
-[data-8b-live] #rules .rules__row > .rules__half:last-child { animation-name: rules-open-right; }
-@keyframes rules-open-left { 0% { translate: var(--rules-gap, 0px) 0px; } 100% { translate: 0px 0px; } }
-@keyframes rules-open-right { 0% { translate: calc(-1 * var(--rules-gap, 0px)) 0px; } 100% { translate: 0px 0px; } }
-}
-</style>
-<style data-8b-part="scene:evenings-surface">
-@layer scenes {
-[data-8b-live] #evenings .evenings__list > .evenings__row { view-timeline: --evenings-item block; view-timeline-inset: 0; animation-name: evenings-li-evenings-row-backgroundcolor, evenings-li-evenings-row-color; animation-timeline: --evenings-item; animation-range: cover 0% cover 100%; animation-timing-function: linear, cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
-[data-8b-live] #evenings .evenings__list > .evenings__row > .shell > .evenings__date { animation-name: evenings-p-evenings-date-translate; animation-timeline: --evenings-item; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#evenings .evenings__list > .evenings__row { view-timeline: --evenings-item block; view-timeline-inset: 0; animation-name: evenings-li-evenings-row-backgroundcolor, evenings-li-evenings-row-color; animation-timeline: --evenings-item; animation-range: cover 0% cover 100%; animation-timing-function: linear, cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
+#evenings .evenings__list > .evenings__row > .shell > .evenings__date { animation-name: evenings-p-evenings-date-translate; animation-timeline: --evenings-item; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes evenings-li-evenings-row-backgroundcolor { 0% { background-color: var(--color-11); } 50% { background-color: var(--color-7); } 67.5% { background-color: var(--color-7); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { background-color: var(--color-6); } }
 @keyframes evenings-li-evenings-row-color { 0% { color: var(--color-4); } 50% { color: var(--color-4); } 67.5% { color: var(--color-4); } 100% { color: var(--color-2); } }
 @keyframes evenings-p-evenings-date-translate { 0% { translate: 0px 36px; } 100% { translate: 0px -36px; } }
 }
-</style>
-<style data-8b-part="scene:plans-deepen">
-@layer scenes {
-[data-8b-live] #plans .m-well-2 { view-timeline: --plans-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #plans .m-well { view-timeline: --plans-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #plans .m-well-3 { view-timeline: --plans-t3 block; view-timeline-inset: 0; }
-[data-8b-live] #plans .m-well-2 > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) > path, [data-8b-live] #plans .m-well > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10)) > path, [data-8b-live] #plans .m-well-3 > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-name: plans-g-m-well-band-path-opacity, plans-g-m-well-band-path-scale; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; transform-box: fill-box; transform-origin: 50% 50%; }
-[data-8b-live] #plans .m-well-2 > g:nth-of-type(2) > path { animation-timeline: --plans-t1; animation-range: cover 18vh cover calc(4.2857% + 15.0857vh); }
-[data-8b-live] #plans .m-well-2 > g:nth-of-type(3) > path { animation-timeline: --plans-t1; animation-range: cover calc(7.1429% + 13.1429vh) cover calc(11.4286% + 10.2286vh); }
-[data-8b-live] #plans .m-well-2 > g:nth-of-type(4) > path { animation-timeline: --plans-t1; animation-range: cover calc(14.2857% + 8.2857vh) cover calc(18.5714% + 5.3714vh); }
-[data-8b-live] #plans .m-well-2 > g:nth-of-type(5) > path { animation-timeline: --plans-t1; animation-range: cover calc(21.4286% + 3.4286vh) cover calc(25.7143% + 0.5143vh); }
-[data-8b-live] #plans .m-well > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10)) > path { animation-timeline: --plans-t2; }
-[data-8b-live] #plans .m-well > g:nth-of-type(2) > path { animation-range: cover 18vh cover calc(4.2857% + 15.0857vh); }
-[data-8b-live] #plans .m-well > g:nth-of-type(3) > path { animation-range: cover calc(7.1429% + 13.1429vh) cover calc(11.4286% + 10.2286vh); }
-[data-8b-live] #plans .m-well > g:nth-of-type(4) > path { animation-range: cover calc(14.2857% + 8.2857vh) cover calc(18.5714% + 5.3714vh); }
-[data-8b-live] #plans .m-well > g:nth-of-type(5) > path { animation-range: cover calc(21.4286% + 3.4286vh) cover calc(25.7143% + 0.5143vh); }
-[data-8b-live] #plans .m-well > g:nth-of-type(6) > path { animation-range: cover calc(28.5714% - 1.4286vh) cover calc(32.8571% - 4.3429vh); }
-[data-8b-live] #plans .m-well > g:nth-of-type(7) > path { animation-range: cover calc(35.7143% - 6.2857vh) cover calc(40% - 9.2vh); }
-[data-8b-live] #plans .m-well > g:nth-of-type(8) > path { animation-range: cover calc(42.8571% - 11.1429vh) cover calc(47.1429% - 14.0571vh); }
-[data-8b-live] #plans .m-well > g:nth-of-type(9) > path { animation-range: cover calc(50% - 16vh) cover calc(54.2857% - 18.9143vh); }
-[data-8b-live] #plans .m-well > g:nth-of-type(10) > path { animation-range: cover calc(57.1429% - 20.8571vh) cover calc(61.4286% - 23.7714vh); }
-[data-8b-live] #plans .m-well-3 > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-timeline: --plans-t3; }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(2) > path { animation-range: cover 18vh cover calc(4.2857% + 15.0857vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(3) > path { animation-range: cover calc(7.1429% + 13.1429vh) cover calc(11.4286% + 10.2286vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(4) > path { animation-range: cover calc(14.2857% + 8.2857vh) cover calc(18.5714% + 5.3714vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(5) > path { animation-range: cover calc(21.4286% + 3.4286vh) cover calc(25.7143% + 0.5143vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(6) > path { animation-range: cover calc(28.5714% - 1.4286vh) cover calc(32.8571% - 4.3429vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(7) > path { animation-range: cover calc(35.7143% - 6.2857vh) cover calc(40% - 9.2vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(8) > path { animation-range: cover calc(42.8571% - 11.1429vh) cover calc(47.1429% - 14.0571vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(9) > path { animation-range: cover calc(50% - 16vh) cover calc(54.2857% - 18.9143vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(10) > path { animation-range: cover calc(57.1429% - 20.8571vh) cover calc(61.4286% - 23.7714vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(11) > path { animation-range: cover calc(64.2857% - 25.7143vh) cover calc(68.5714% - 28.6286vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(12) > path { animation-range: cover calc(71.4286% - 30.5714vh) cover calc(75.7143% - 33.4857vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(13) > path { animation-range: cover calc(78.5714% - 35.4286vh) cover calc(82.8571% - 38.3429vh); }
-[data-8b-live] #plans .m-well-3 > g:nth-of-type(14) > path { animation-range: cover calc(85.7143% - 40.2857vh) cover calc(90% - 43.2vh); }
-@keyframes plans-g-m-well-band-path-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes plans-g-m-well-band-path-scale { 0% { scale: 0.86; } 100% { scale: 1; } }
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:plans-deepen" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --plans-step { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #plans .plan__well { view-timeline: --plans-well block; --plans-steps: 14; }
+  #plans .plan__well .m-well__band { --plans-step: calc(sibling-index() - 2); }
+  #plans .plan__well .m-well__band:not(:first-child) path {
+    transform-box: fill-box; transform-origin: 50% 50%;
+    animation: plans-deepen cubic-bezier(.3333, 1, .6667, 1) both; animation-timeline: --plans-well;
+    animation-range: cover calc(18vh + var(--plans-step) / var(--plans-steps) * (100% - 68vh)) cover calc(18vh + (var(--plans-step) + .6) / var(--plans-steps) * (100% - 68vh));
+  }
+  @keyframes plans-deepen { from { opacity: 0; scale: .86; } }
+}
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Free HTML coworking website template with scroll animations and no libraries — Isoline","description":"Free HTML coworking website template with scroll animations and no libraries (GSAP build included), for a coworking space, shared office or members' workspace. One HTML file, MIT, with AGENTS.md for Claude Code, Cursor and Codex. By 8B.","url":"https://8b.com/templates/isoline/","codeRepository":"https://github.com/8bsite/coworking-website-template","license":"https://opensource.org/licenses/MIT","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true,"image":"https://8bsite.github.io/coworking-website-template/previews/desktop.png","author":{"@type":"Organization","name":"8B","url":"https://8b.com/"}}</script>
 </head>
 <body>
 <!-- navigation: top bar: wordmark, section links, Book a day button; phone menu overlay -->
-<header id="navigation" data-8b-section="navigation">
+<header id="navigation" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="160px">
   <div class="shell nav__bar">
     <a class="nav__brand" href="#opening" aria-label="Isoline, back to the top">
       <svg class="nav__mark m-well" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="m-well__band" style="--well-d:0"><path d="M2 50a48 48 0 1 0 96 0a48 48 0 1 0 -96 0Z"/></g><g class="m-well__band" style="--well-d:.4"><path d="M11 42a33 33 0 1 0 66 0a33 33 0 1 0 -66 0Z"/></g><g class="m-well__band" style="--well-d:.75"><path d="M21 36a19 19 0 1 0 38 0a19 19 0 1 0 -38 0Z"/></g><g class="m-well__band" style="--well-d:1"><path d="M29 32a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z"/></g></svg>
@@ -816,15 +852,15 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="m-link" href="#visit">Visit</a>
     </nav>
     <a class="m-btn nav__cta" href="#plans"><span class="m-btn__label">Book a day</span></a>
-    <button class="m-iconbtn nav__menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-overlay"><span class="m-iconbtn__icon" aria-hidden="true"></span></button>
+    <button class="m-iconbtn nav__menu" type="button" aria-label="Open the menu" popovertarget="nav-overlay"><span class="m-iconbtn__icon" aria-hidden="true"></span></button>
   </div>
-  <div class="nav__overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="nav__overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu" popover>
     <div class="nav__overlay-top">
       <span class="m-text-6">Isoline</span>
-      <button class="m-iconbtn nav__close" type="button" aria-label="Close the menu"><span class="m-iconbtn__icon" aria-hidden="true"></span></button>
+      <button class="m-iconbtn nav__close" type="button" aria-label="Close the menu" popovertarget="nav-overlay" popovertargetaction="hide"><span class="m-iconbtn__icon" aria-hidden="true"></span></button>
     </div>
     <nav class="nav__overlay-links" aria-label="Menu">
-      <a href="#depths">Depths</a>
+      <a href="#depths" autofocus>Depths</a>
       <a href="#day">The day</a>
       <a href="#rooms">Rooms</a>
       <a href="#rules">Rules</a>
@@ -878,7 +914,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-5">Every floor has one colour and one rule about sound. The lower you sit, the deeper the colour and the quieter the room.</p>
     </div>
     <div class="depths__wall">
-      <ul class="depths__list" data-8b-items=":scope > .depths__item" data-8b-fixed="3">
+      <ul class="depths__list" data-8b-items data-8b-fixed="3">
         <li class="depths__item" style="--depths-div-depths-hang-translate-from-2: -10vh">
           <div class="depths__hang">
             <figure class="m-print depths__poster">
@@ -943,32 +979,39 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <h2 class="m-text-3" data-8b-motion="rise" data-8b-split="lines">The building has a day of its own.</h2>
         <p class="m-text-5">The floors open in order and the quiet moves through them. Here is a weekday, from the first key to the last light.</p>
       </div>
-      <ol class="day__list" data-8b-items=":scope > .day__row">
+      <ol class="day__list" data-8b-items>
         <li class="day__row">
+          <span class="day__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span>
           <time class="day__time" datetime="07:30">7:30</time>
           <div class="day__body"><span class="m-badge-2"><span class="m-badge__swatch" aria-hidden="true"></span>Level 3</span><h3 class="m-text-6">Doors and coffee</h3><p class="m-text">The top floor opens first. Say hello now; it is the loudest the building gets.</p></div>
         </li>
         <li class="day__row">
+          <span class="day__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span>
           <time class="day__time" datetime="09:00">9:00</time>
           <div class="day__body"><span class="m-badge"><span class="m-badge__swatch" aria-hidden="true"></span>Level 2</span><h3 class="m-text-6">Quiet hours begin</h3><p class="m-text">Flow fills up. Voices drop to a whisper and the long desks go still.</p></div>
         </li>
         <li class="day__row">
+          <span class="day__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span>
           <time class="day__time" datetime="10:30">10:30</time>
           <div class="day__body"><span class="m-badge-3"><span class="m-badge__swatch" aria-hidden="true"></span>Level 1</span><h3 class="m-text-6">The deep block</h3><p class="m-text">Phones go into lockers at the stairs. Booths are held for three hours, no knocking.</p></div>
         </li>
         <li class="day__row">
+          <span class="day__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span>
           <time class="day__time" datetime="13:30">13:30</time>
           <div class="day__body"><span class="m-badge-2"><span class="m-badge__swatch" aria-hidden="true"></span>Level 3</span><h3 class="m-text-6">Up for lunch</h3><p class="m-text">One long table on the roof. Talk about anything except what you are working on.</p></div>
         </li>
         <li class="day__row">
+          <span class="day__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span>
           <time class="day__time" datetime="15:00">15:00</time>
           <div class="day__body"><span class="m-badge-3"><span class="m-badge__swatch" aria-hidden="true"></span>Level 1</span><h3 class="m-text-6">Second descent</h3><p class="m-text">The afternoon block. Most members say this is when the real work happens.</p></div>
         </li>
         <li class="day__row">
+          <span class="day__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span>
           <time class="day__time" datetime="18:30">18:30</time>
           <div class="day__body"><span class="m-badge-2"><span class="m-badge__swatch" aria-hidden="true"></span>Level 3</span><h3 class="m-text-6">Surfacing</h3><p class="m-text">Lights warm up, the roof opens, and on Thursdays someone talks about how they finished something.</p></div>
         </li>
         <li class="day__row">
+          <span class="day__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span>
           <time class="day__time" datetime="21:00">21:00</time>
           <div class="day__body"><span class="m-badge"><span class="m-badge__swatch" aria-hidden="true"></span>All levels</span><h3 class="m-text-6">Last light</h3><p class="m-text">The building closes from the bottom up. Residents keep a key to their booth.</p></div>
         </li>
@@ -984,11 +1027,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-3" data-8b-motion="rise" data-8b-split="lines">Rooms, in order of descent.</h2>
       <p class="m-text-5">Four places to sit, listed the way you reach them: from the roof, down the stairs, to the carrels at the bottom.</p>
     </div>
-    <ul class="rooms__list" data-8b-items=":scope > .rooms__row">
+    <ul class="rooms__list" data-8b-items>
       <li class="rooms__row">
         <figure class="m-print rooms__print" data-8b-motion="hang">
           <span class="m-print__clip" aria-hidden="true"></span><span class="m-print__clip" aria-hidden="true"></span>
-          <div class="m-print__sheet"><img src="https://images.unsplash.com/photo-1777113310184-140ff530f4dd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cm9vZnRvcCUyMHRlcnJhY2UlMjBjaGFpcnMlMjBjaXR5JTIwZXZlbmluZ3xlbnwxfDB8fHwxNzkxMjk1MjE1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=360&amp;q=60" alt="A roof terrace with benches, folded parasols and the city behind a glass rail" width="4080" height="3072" loading="lazy"></div>
+          <div class="m-print__sheet"><img src="https://images.unsplash.com/photo-1777113310184-140ff530f4dd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cm9vZnRvcCUyMHRlcnJhY2UlMjBjaGFpcnMlMjBjaXR5JTIwZXZlbmluZ3xlbnwxfDB8fHwxNzkxMjk1MjE1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=330&amp;q=60" alt="A roof terrace with benches, folded parasols and the city behind a glass rail" width="4080" height="3072" loading="lazy"></div>
         </figure>
         <div class="rooms__body">
           <span class="m-badge-2"><span class="m-badge__swatch" aria-hidden="true"></span>Level 3</span>
@@ -999,7 +1042,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li class="rooms__row">
         <figure class="m-print rooms__print" data-8b-motion="hang">
           <span class="m-print__clip" aria-hidden="true"></span><span class="m-print__clip" aria-hidden="true"></span>
-          <div class="m-print__sheet"><img src="https://images.unsplash.com/photo-1763890965393-1cea435581ab?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8YnJpZ2h0JTIwY293b3JraW5nJTIwbG9uZyUyMHRhYmxlfGVufDF8MHx8fDE3OTEyOTU1MTV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=410&amp;q=60" alt="A man works alone at a long table in a room full of low sunlight" width="4160" height="2773" loading="lazy"></div>
+          <div class="m-print__sheet"><img src="https://images.unsplash.com/photo-1763890965393-1cea435581ab?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8YnJpZ2h0JTIwY293b3JraW5nJTIwbG9uZyUyMHRhYmxlfGVufDF8MHx8fDE3OTEyOTU1MTV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=380&amp;q=60" alt="A man works alone at a long table in a room full of low sunlight" width="4160" height="2773" loading="lazy"></div>
         </figure>
         <div class="rooms__body">
           <span class="m-badge"><span class="m-badge__swatch" aria-hidden="true"></span>Level 2</span>
@@ -1010,7 +1053,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li class="rooms__row">
         <figure class="m-print rooms__print" data-8b-motion="hang">
           <span class="m-print__clip" aria-hidden="true"></span><span class="m-print__clip" aria-hidden="true"></span>
-          <div class="m-print__sheet"><img src="https://images.unsplash.com/photo-1665507299406-5a29d0e7d1df?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bG9uZyUyMHdvb2RlbiUyMHRhYmxlJTIwZW1wdHklMjByb29tJTIwd2luZG93fGVufDF8MHx8fDE3OTEyOTUyMTR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=410&amp;q=60" alt="A pale landing with a wooden rail around the stairwell and two windows" width="6240" height="4160" loading="lazy"></div>
+          <div class="m-print__sheet"><img src="https://images.unsplash.com/photo-1665507299406-5a29d0e7d1df?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bG9uZyUyMHdvb2RlbiUyMHRhYmxlJTIwZW1wdHklMjByb29tJTIwd2luZG93fGVufDF8MHx8fDE3OTEyOTUyMTR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=380&amp;q=60" alt="A pale landing with a wooden rail around the stairwell and two windows" width="6240" height="4160" loading="lazy"></div>
         </figure>
         <div class="rooms__body">
           <span class="m-badge"><span class="m-badge__swatch" aria-hidden="true"></span>Between levels</span>
@@ -1021,7 +1064,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li class="rooms__row">
         <figure class="m-print rooms__print" data-8b-motion="hang">
           <span class="m-print__clip" aria-hidden="true"></span><span class="m-print__clip" aria-hidden="true"></span>
-          <div class="m-print__sheet"><img src="https://images.unsplash.com/photo-1637095937545-7d8c1edf4d2b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YWNvdXN0aWMlMjBib290aCUyMG9mZmljZXxlbnwxfDB8fHwxNzkxMjk1MjEzfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="A white study carrel with a desk, a black chair and a round clock" width="6288" height="4338" loading="lazy"></div>
+          <div class="m-print__sheet"><img src="https://images.unsplash.com/photo-1637095937545-7d8c1edf4d2b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YWNvdXN0aWMlMjBib290aCUyMG9mZmljZXxlbnwxfDB8fHwxNzkxMjk1MjEzfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=360&amp;q=60" alt="A white study carrel with a desk, a black chair and a round clock" width="6288" height="4338" loading="lazy"></div>
         </figure>
         <div class="rooms__body">
           <span class="m-badge-3"><span class="m-badge__swatch" aria-hidden="true"></span>Level 1</span>
@@ -1052,7 +1095,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div class="rules__row" style="--rules-open:.38"><span class="rules__half"></span><span class="rules__half"></span></div>
         <div class="rules__row" style="--rules-open:.34"><span class="rules__half"></span><span class="rules__half"></span></div>
       </div>
-      <ol class="rules__list" data-8b-items=":scope > .rules__rule" data-8b-fixed="3">
+      <ol class="rules__list" data-8b-items data-8b-fixed="3">
         <li class="rules__rule">
           <span class="m-badge-2"><span class="m-badge__swatch" aria-hidden="true"></span>Level 3</span>
           <p class="m-text-6">Talk is fine. Calls go up on the roof.</p>
@@ -1080,7 +1123,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-3" data-8b-motion="rise" data-8b-split="lines">Who works down here.</h2>
       <p class="m-text-5">Four of our two hundred members, each standing at the edge of the depth they keep coming back to.</p>
     </div>
-    <ul class="members__list" data-8b-items=":scope > .members__item">
+    <ul class="members__list" data-8b-items>
       <li class="members__item" data-level="3">
         <div class="members__portrait" data-8b-motion="ripple">
           <svg class="m-well-2 member__well" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g class="m-well__band" style="--well-d:0"><path d="M383.4 256.7C372.3 292.7 345.2 331.2 315 353.7C284.9 376.3 240.3 391.4 202.7 392C165.1 392.5 120.1 378.6 89.4 356.9C58.6 335.2 30.4 297.5 18.3 261.9C6.1 226.3 5.5 179.2 16.6 143.3C27.7 107.3 54.8 68.8 85 46.3C115.1 23.7 159.7 8.6 197.3 8C234.9 7.5 279.9 21.4 310.6 43.1C341.4 64.8 369.6 102.5 381.7 138.1C393.9 173.7 394.5 220.8 383.4 256.7Z"/></g><g class="m-well__band" style="--well-d:0.11"><path d="M359.1 237.2C349.2 269.2 325 303.5 298.1 323.5C271.3 343.6 231.6 357.2 198.1 357.6C164.6 358.1 124.5 345.7 97.1 326.4C69.7 307.1 44.6 273.5 33.7 241.8C22.9 210 22.3 168.1 32.3 136.1C42.2 104 66.3 69.7 93.2 49.7C120 29.6 159.7 16.1 193.2 15.6C226.7 15.1 266.8 27.5 294.2 46.8C321.6 66.1 346.8 99.7 357.6 131.5C368.4 163.2 369 205.1 359.1 237.2Z"/></g><g class="m-well__band" style="--well-d:0.22"><path d="M336.4 218.9C327.6 247.3 306.2 277.6 282.4 295.4C258.6 313.2 223.4 325.2 193.8 325.6C164.1 326.1 128.6 315.1 104.3 298C80 280.8 57.8 251.1 48.2 223C38.6 194.9 38.1 157.7 46.9 129.3C55.6 101 77.1 70.6 100.8 52.8C124.6 35 159.8 23 189.5 22.6C219.2 22.2 254.7 33.2 278.9 50.3C303.2 67.4 325.5 97.2 335 125.3C344.6 153.4 345.1 190.5 336.4 218.9Z"/></g><g class="m-well__band" style="--well-d:0.33"><path d="M314.3 201.1C306.6 225.9 287.9 252.5 267.1 268C246.3 283.6 215.5 294.1 189.6 294.5C163.6 294.8 132.5 285.2 111.3 270.3C90.1 255.3 70.6 229.3 62.3 204.7C53.9 180.1 53.4 147.6 61.1 122.8C68.8 98 87.5 71.4 108.3 55.9C129.1 40.3 159.8 29.8 185.8 29.5C211.8 29.1 242.8 38.7 264 53.7C285.2 68.6 304.7 94.7 313.1 119.2C321.5 143.8 321.9 176.3 314.3 201.1Z"/></g><g class="m-well__band" style="--well-d:0.44"><path d="M292.5 183.6C285.9 204.9 269.8 227.8 252 241.1C234.1 254.5 207.7 263.5 185.4 263.8C163.1 264.1 136.4 255.9 118.2 243C100 230.2 83.3 207.8 76.1 186.7C68.9 165.6 68.5 137.7 75.1 116.4C81.7 95.1 97.8 72.3 115.6 58.9C133.5 45.5 159.9 36.5 182.2 36.2C204.5 35.9 231.2 44.2 249.4 57C267.6 69.9 284.3 92.2 291.5 113.3C298.7 134.4 299.1 162.3 292.5 183.6Z"/></g><g class="m-well__band" style="--well-d:0.56"><path d="M271.1 166.4C265.5 184.2 252.1 203.3 237.1 214.5C222.1 225.7 200 233.3 181.3 233.5C162.6 233.8 140.3 226.9 125 216.1C109.8 205.4 95.8 186.6 89.7 169C83.7 151.3 83.4 127.9 88.9 110C94.4 92.2 107.9 73.1 122.9 61.9C137.8 50.7 159.9 43.2 178.6 42.9C197.3 42.6 219.6 49.5 234.9 60.3C250.2 71.1 264.2 89.8 270.2 107.5C276.2 125.2 276.6 148.5 271.1 166.4Z"/></g><g class="m-well__band" style="--well-d:0.67"><path d="M249.8 149.3C245.3 163.7 234.4 179.2 222.4 188.2C210.3 197.3 192.4 203.4 177.3 203.6C162.2 203.8 144.1 198.2 131.8 189.5C119.4 180.8 108.1 165.7 103.3 151.4C98.4 137.1 98.1 118.2 102.6 103.8C107 89.3 117.9 73.9 130 64.8C142.1 55.8 160 49.7 175.1 49.5C190.2 49.3 208.3 54.9 220.6 63.6C232.9 72.3 244.3 87.4 249.1 101.7C254 116 254.3 134.9 249.8 149.3Z"/></g><g class="m-well__band" style="--well-d:0.78"><path d="M228.7 132.4C225.3 143.4 217 155.2 207.7 162.1C198.5 169 184.8 173.7 173.3 173.9C161.7 174 147.9 169.7 138.5 163.1C129 156.4 120.4 144.9 116.7 133.9C112.9 123 112.7 108.6 116.1 97.5C119.6 86.5 127.9 74.7 137.1 67.8C146.4 60.8 160.1 56.2 171.6 56C183.1 55.9 197 60.1 206.4 66.8C215.8 73.4 224.5 85 228.2 95.9C231.9 106.9 232.1 121.3 228.7 132.4Z"/></g><g class="m-well__band" style="--well-d:0.89"><path d="M207.8 115.5C205.4 123.2 199.6 131.4 193.2 136.2C186.8 141 177.3 144.2 169.3 144.4C161.3 144.5 151.7 141.5 145.1 136.9C138.6 132.3 132.6 124.2 130 116.6C127.4 109 127.2 99 129.6 91.3C132 83.7 137.8 75.5 144.2 70.7C150.6 65.9 160.1 62.6 168.1 62.5C176.1 62.4 185.7 65.4 192.3 70C198.8 74.6 204.9 82.6 207.4 90.2C210 97.8 210.2 107.9 207.8 115.5Z"/></g><g class="m-well__band" style="--well-d:1"><path d="M187 98.8C185.7 103.1 182.4 107.7 178.8 110.4C175.2 113.2 169.8 115 165.3 115C160.8 115.1 155.4 113.4 151.7 110.8C148 108.2 144.6 103.7 143.2 99.4C141.7 95.2 141.7 89.5 143 85.2C144.3 80.9 147.6 76.3 151.2 73.6C154.8 70.8 160.2 69 164.7 69C169.2 68.9 174.6 70.6 178.3 73.2C182 75.8 185.4 80.3 186.8 84.6C188.3 88.8 188.3 94.5 187 98.8Z"/></g></svg>
@@ -1145,7 +1188,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="m-print__sheet"><img src="https://images.unsplash.com/photo-1655337690778-694dda7f4454?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fHNtYWxsJTIwYXVkaWVuY2UlMjBsaXN0ZW5pbmclMjB0YWxrfGVufDF8MHx8fDE3OTEyOTUyMTV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=460&amp;q=60" alt="A small audience in a bright room listens to a talk" width="4240" height="2832" loading="lazy"></div>
     </figure>
   </div>
-  <ol class="evenings__list" data-8b-items=":scope > .evenings__row">
+  <ol class="evenings__list" data-8b-items>
     <li class="evenings__row">
       <div class="shell evenings__inner">
         <p class="evenings__date"><span class="evenings__day">16 Oct</span><span class="m-text-4">Thursday, 18:30</span></p>
@@ -1187,13 +1230,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <table class="made__table">
       <caption class="visually-hidden">Works completed at Isoline, with their makers and the level where they were finished</caption>
       <thead><tr><th scope="col">Work</th><th scope="col">Kind</th><th scope="col">Maker</th><th scope="col">Finished on</th></tr></thead>
-      <tbody data-8b-items=":scope > tr">
-        <tr><td class="m-text-6 made__work">The Salt Year</td><td class="m-text made__kind">Novel</td><td class="m-text made__maker">Teodor Lund</td><td class="m-text-4"><span class="made__swatch" data-level="1" data-8b-motion="step" aria-hidden="true" data-8b-items=":scope > span"><span></span><span></span><span></span></span>Level 1</td></tr>
-        <tr><td class="m-text-6 made__work">Small Hours</td><td class="m-text made__kind">Album, eight tracks</td><td class="m-text made__maker">Ines Varga</td><td class="m-text-4"><span class="made__swatch" data-level="3" data-8b-motion="step" aria-hidden="true" data-8b-items=":scope > span"><span></span><span></span><span></span></span>Level 3</td></tr>
-        <tr><td class="m-text-6 made__work">Where the Fox Sleeps</td><td class="m-text made__kind">Picture book</td><td class="m-text made__maker">Maren Holt</td><td class="m-text-4"><span class="made__swatch" data-level="2" data-8b-motion="step" aria-hidden="true" data-8b-items=":scope > span"><span></span><span></span><span></span></span>Level 2</td></tr>
-        <tr><td class="m-text-6 made__work">Tidewater Grotesk</td><td class="m-text made__kind">Typeface, four weights</td><td class="m-text made__maker">Pell Okafor</td><td class="m-text-4"><span class="made__swatch" data-level="2" data-8b-motion="step" aria-hidden="true" data-8b-items=":scope > span"><span></span><span></span><span></span></span>Level 2</td></tr>
-        <tr><td class="m-text-6 made__work">The Collected Letters of R. Anand</td><td class="m-text made__kind">Translation</td><td class="m-text made__maker">Arun Desai</td><td class="m-text-4"><span class="made__swatch" data-level="1" data-8b-motion="step" aria-hidden="true" data-8b-items=":scope > span"><span></span><span></span><span></span></span>Level 1</td></tr>
-        <tr><td class="m-text-6 made__work">Soil Memory</td><td class="m-text made__kind">Doctoral thesis</td><td class="m-text made__maker">Lise Brandt</td><td class="m-text-4"><span class="made__swatch" data-level="1" data-8b-motion="step" aria-hidden="true" data-8b-items=":scope > span"><span></span><span></span><span></span></span>Level 1</td></tr>
+      <tbody data-8b-items>
+        <tr><td class="m-text-6 made__work">The Salt Year</td><td class="m-text made__kind">Novel</td><td class="m-text made__maker">Teodor Lund</td><td class="m-text-4"><span class="made__swatch" data-level="1" data-8b-motion="step" aria-hidden="true" data-8b-items><span></span><span></span><span></span></span>Level 1</td></tr>
+        <tr><td class="m-text-6 made__work">Small Hours</td><td class="m-text made__kind">Album, eight tracks</td><td class="m-text made__maker">Ines Varga</td><td class="m-text-4"><span class="made__swatch" data-level="3" data-8b-motion="step" aria-hidden="true" data-8b-items><span></span><span></span><span></span></span>Level 3</td></tr>
+        <tr><td class="m-text-6 made__work">Where the Fox Sleeps</td><td class="m-text made__kind">Picture book</td><td class="m-text made__maker">Maren Holt</td><td class="m-text-4"><span class="made__swatch" data-level="2" data-8b-motion="step" aria-hidden="true" data-8b-items><span></span><span></span><span></span></span>Level 2</td></tr>
+        <tr><td class="m-text-6 made__work">Tidewater Grotesk</td><td class="m-text made__kind">Typeface, four weights</td><td class="m-text made__maker">Pell Okafor</td><td class="m-text-4"><span class="made__swatch" data-level="2" data-8b-motion="step" aria-hidden="true" data-8b-items><span></span><span></span><span></span></span>Level 2</td></tr>
+        <tr><td class="m-text-6 made__work">The Collected Letters of R. Anand</td><td class="m-text made__kind">Translation</td><td class="m-text made__maker">Arun Desai</td><td class="m-text-4"><span class="made__swatch" data-level="1" data-8b-motion="step" aria-hidden="true" data-8b-items><span></span><span></span><span></span></span>Level 1</td></tr>
+        <tr><td class="m-text-6 made__work">Soil Memory</td><td class="m-text made__kind">Doctoral thesis</td><td class="m-text made__maker">Lise Brandt</td><td class="m-text-4"><span class="made__swatch" data-level="1" data-8b-motion="step" aria-hidden="true" data-8b-items><span></span><span></span><span></span></span>Level 1</td></tr>
       </tbody>
     </table>
   </div>
@@ -1206,7 +1249,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-3" data-8b-motion="rise" data-8b-split="lines">How deep a membership goes.</h2>
       <p class="m-text-5">Every plan opens the top floors. The deeper the plan, the further down your key works.</p>
     </div>
-    <ul class="plans__list" data-8b-items=":scope > .plans__item" data-8b-fixed="3">
+    <ul class="plans__list" data-8b-items data-8b-fixed="3">
       <li class="plans__item">
         <svg class="m-well-2 plan__well" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g class="m-well__band" style="--well-d:0"><path d="M383.4 256.7C372.3 292.7 345.2 331.2 315 353.7C284.9 376.3 240.3 391.4 202.7 392C165.1 392.5 120.1 378.6 89.4 356.9C58.6 335.2 30.4 297.5 18.3 261.9C6.1 226.3 5.5 179.2 16.6 143.3C27.7 107.3 54.8 68.8 85 46.3C115.1 23.7 159.7 8.6 197.3 8C234.9 7.5 279.9 21.4 310.6 43.1C341.4 64.8 369.6 102.5 381.7 138.1C393.9 173.7 394.5 220.8 383.4 256.7Z"/></g><g class="m-well__band" style="--well-d:0.08"><path d="M366.7 248C356.4 281.2 331.4 316.7 303.6 337.5C275.8 358.3 234.6 372.3 199.9 372.8C165.2 373.3 123.6 360.5 95.2 340.5C66.9 320.5 40.8 285.6 29.6 252.8C18.4 219.9 17.8 176.4 28.1 143.3C38.3 110.1 63.4 74.5 91.2 53.7C119 32.9 160.1 18.9 194.9 18.4C229.6 17.9 271.1 30.8 299.5 50.8C327.9 70.8 353.9 105.6 365.1 138.5C376.3 171.3 376.9 214.8 366.7 248Z"/></g><g class="m-well__band" style="--well-d:0.15"><path d="M351.1 239.9C341.6 270.5 318.5 303.2 292.9 322.4C267.2 341.6 229.3 354.5 197.2 355C165.2 355.4 126.9 343.6 100.7 325.1C74.6 306.7 50.5 274.6 40.2 244.3C29.9 213.9 29.3 173.8 38.8 143.2C48.2 112.7 71.4 79.9 97 60.7C122.6 41.5 160.6 28.6 192.6 28.1C224.6 27.7 263 39.5 289.1 58C315.3 76.4 339.3 108.5 349.7 138.8C360 169.2 360.6 209.3 351.1 239.9Z"/></g><g class="m-well__band" style="--well-d:0.23"><path d="M335.9 231.9C327.2 260 306 290.1 282.5 307.7C258.9 325.3 224.1 337.2 194.7 337.6C165.3 338 130.1 327.1 106.1 310.2C82.1 293.3 60 263.8 50.5 236C41 208.1 40.5 171.3 49.2 143.2C57.9 115.2 79.1 85.1 102.6 67.5C126.2 49.8 161 38 190.4 37.6C219.8 37.1 255 48 279 65C303 81.9 325.1 111.4 334.6 139.2C344.1 167 344.6 203.8 335.9 231.9Z"/></g><g class="m-well__band" style="--well-d:0.31"><path d="M321 224.1C313 249.7 293.7 277.2 272.2 293.3C250.7 309.3 219 320.1 192.1 320.5C165.3 320.9 133.3 311 111.3 295.5C89.4 280.1 69.3 253.2 60.7 227.8C52 202.4 51.5 168.9 59.5 143.2C67.4 117.6 86.7 90.2 108.2 74.1C129.7 58 161.5 47.2 188.3 46.8C215.1 46.5 247.2 56.4 269.1 71.8C291 87.3 311.1 114.2 319.8 139.6C328.4 164.9 328.9 198.5 321 224.1Z"/></g></svg>
         <div class="plans__body">
@@ -1267,10 +1310,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div>
       <div class="visit__map" data-8b-motion="ripple">
-        <svg class="visit__map-lines" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="visit__iso" style="--motion-ripple-at:.405s;--motion-ripple-span:.54s"><path style="--well-d:0" d="M-60 -60C36.7 -120 410 -90 520 -60C630 -30 593.3 55 600 120C606.7 185 588.3 271.7 560 330C531.7 388.3 485 438.3 430 470C375 501.7 295 520 230 520C165 520 88.3 506.7 40 470C-8.3 433.3 -43.3 388.3 -60 300C-76.7 211.7 -156.7 0 -60 -60Z"/><path style="--well-d:0.08" d="M-23 -30.4C63.8 -84.2 398.8 -57.3 497.5 -30.4C596.2 -3.5 563.3 72.8 569.3 131.1C575.3 189.5 558.8 267.3 533.4 319.6C508 372 466.1 416.8 416.7 445.3C367.4 473.7 295.6 490.1 237.3 490.1C178.9 490.1 110.1 478.2 66.7 445.3C23.4 412.3 -8 372 -23 292.7C-38 213.4 -109.8 23.5 -23 -30.4Z"/><path style="--well-d:0.17" d="M9 -4.7C87.2 -53.3 389.1 -29 478 -4.7C567 19.5 537.3 88.2 542.7 140.8C548.1 193.4 533.3 263.4 510.4 310.6C487.5 357.8 449.7 398.2 405.3 423.8C360.8 449.4 296.1 464.2 243.5 464.2C191 464.2 129 453.5 89.9 423.8C50.8 394.2 22.5 357.8 9 286.4C-4.4 214.9 -69.1 43.8 9 -4.7Z"/><path style="--well-d:0.25" d="M39.4 19.6C109.5 -23.9 379.9 -2.1 459.5 19.6C539.2 41.3 512.7 102.9 517.5 150C522.3 197 509 259.8 488.5 302.1C468 344.3 434.2 380.5 394.4 403.5C354.5 426.4 296.6 439.7 249.5 439.7C202.4 439.7 146.9 430 111.9 403.5C76.9 376.9 51.5 344.3 39.4 280.3C27.4 216.4 -30.6 63 39.4 19.6Z"/><path style="--well-d:0.33" d="M68.8 43.1C131 4.5 371 23.8 441.7 43.1C512.4 62.4 488.8 117 493.1 158.8C497.4 200.6 485.6 256.3 467.4 293.8C449.2 331.3 419.2 363.5 383.8 383.8C348.5 404.2 297 416 255.3 416C213.5 416 164.2 407.4 133.1 383.8C102.1 360.2 79.6 331.3 68.8 274.5C58.1 217.7 6.7 81.7 68.8 43.1Z"/><path style="--well-d:0.42" d="M97.5 66C152 32.2 362.3 49.1 424.3 66C486.2 82.9 465.6 130.8 469.3 167.5C473.1 204.1 462.8 252.9 446.8 285.8C430.8 318.6 404.5 346.8 373.6 364.6C342.6 382.5 297.5 392.8 260.9 392.8C224.3 392.8 181.1 385.3 153.8 364.6C126.6 344 106.9 318.6 97.5 268.9C88.1 219.1 43 99.8 97.5 66Z"/><path style="--well-d:0.5" d="M125.6 88.5C172.5 59.4 353.8 74 407.2 88.5C460.6 103.1 442.8 144.4 446 175.9C449.3 207.5 440.4 249.6 426.6 277.9C412.9 306.2 390.2 330.5 363.5 345.9C336.8 361.2 297.9 370.1 266.4 370.1C234.8 370.1 197.6 363.7 174.1 345.9C150.7 328.1 133.7 306.2 125.6 263.3C117.5 220.4 78.6 117.7 125.6 88.5Z"/><path style="--well-d:0.58" d="M153.2 110.6C192.7 86.1 345.4 98.4 390.4 110.6C435.4 122.9 420.4 157.7 423.1 184.2C425.9 210.8 418.4 246.3 406.8 270.1C395.2 294 376.1 314.4 353.6 327.4C331.1 340.3 298.4 347.8 271.8 347.8C245.2 347.8 213.9 342.4 194.1 327.4C174.3 312.4 160 294 153.2 257.9C146.4 221.7 113.7 135.2 153.2 110.6Z"/><path style="--well-d:0.67" d="M180.4 132.4C212.7 112.4 337.2 122.4 373.9 132.4C410.5 142.4 398.3 170.8 400.5 192.4C402.8 214.1 396.7 243 387.2 262.5C377.8 281.9 362.2 298.6 343.8 309.2C325.5 319.7 298.8 325.9 277.1 325.9C255.5 325.9 229.9 321.4 213.8 309.2C197.7 296.9 186 281.9 180.4 252.5C174.9 223 148.2 152.4 180.4 132.4Z"/><path style="--well-d:0.75" d="M207.3 153.9C232.3 138.4 329 146.2 357.5 153.9C386 161.7 376.5 183.7 378.2 200.5C380 217.4 375.2 239.8 367.9 254.9C360.5 270 348.5 283 334.2 291.2C320 299.4 299.2 304.1 282.4 304.1C265.6 304.1 245.7 300.7 233.2 291.2C220.7 281.7 211.6 270 207.3 247.2C203 224.3 182.3 169.5 207.3 153.9Z"/><path style="--well-d:0.83" d="M233.9 175.2C251.8 164.1 321 169.6 341.4 175.2C361.7 180.8 354.9 196.5 356.2 208.6C357.4 220.6 354 236.7 348.8 247.5C343.5 258.3 334.9 267.5 324.7 273.4C314.5 279.3 299.7 282.7 287.6 282.7C275.6 282.7 261.4 280.2 252.4 273.4C243.5 266.6 237 258.3 233.9 241.9C230.8 225.5 216 186.3 233.9 175.2Z"/><path style="--well-d:0.92" d="M260.2 196.3C271.1 189.5 313 192.9 325.4 196.3C337.7 199.6 333.6 209.2 334.3 216.5C335.1 223.8 333 233.5 329.8 240.1C326.7 246.6 321.4 252.2 315.2 255.8C309.1 259.4 300.1 261.4 292.8 261.4C285.5 261.4 276.9 259.9 271.4 255.8C266 251.7 262.1 246.6 260.2 236.7C258.3 226.8 249.4 203 260.2 196.3Z"/><path style="--well-d:1" d="M286.3 217.2C290.2 214.7 305.1 216 309.5 217.2C313.9 218.3 312.4 221.8 312.7 224.4C313 227 312.2 230.4 311.1 232.8C310 235.1 308.1 237.1 305.9 238.4C303.7 239.6 300.5 240.4 297.9 240.4C295.3 240.4 292.2 239.8 290.3 238.4C288.4 236.9 287 235.1 286.3 231.6C285.6 228 282.4 219.6 286.3 217.2Z"/></g><g class="visit__iso" style="--motion-ripple-span:.36s"><path style="--well-d:0" d="M560 260C596.7 226.7 670 200 720 200C770 200 833.3 216.7 860 260C886.7 303.3 890 396.7 880 460C870 523.3 846.7 606.7 800 640C753.3 673.3 653.3 673.3 600 660C546.7 646.7 496.7 603.3 480 560C463.3 516.7 486.7 450 500 400C513.3 350 523.3 293.3 560 260Z"/><path style="--well-d:0.13" d="M580.5 287.7C611.8 259.2 674.6 236.3 717.3 236.3C760.1 236.3 814.3 250.6 837.1 287.7C859.9 324.7 862.7 404.6 854.2 458.7C845.6 512.9 825.7 584.2 785.8 612.7C745.8 641.2 660.3 641.2 614.7 629.8C569.1 618.4 526.3 581.3 512.1 544.3C497.8 507.2 517.8 450.2 529.2 407.4C540.6 364.7 549.1 316.2 580.5 287.7Z"/><path style="--well-d:0.25" d="M598.2 311.6C625 287.3 678.5 267.8 715 267.8C751.5 267.8 797.8 280 817.2 311.6C836.7 343.3 839.1 411.4 831.8 457.6C824.5 503.9 807.5 564.7 773.4 589.1C739.4 613.4 666.4 613.4 627.4 603.7C588.5 593.9 552 562.3 539.8 530.7C527.7 499 544.7 450.3 554.4 413.8C564.2 377.3 571.5 336 598.2 311.6Z"/><path style="--well-d:0.38" d="M615.1 334.4C637.5 314 682.3 297.7 712.8 297.7C743.4 297.7 782.1 307.9 798.4 334.4C814.7 360.9 816.7 417.9 810.6 456.6C804.5 495.3 790.3 546.2 761.7 566.6C733.2 587 672.1 587 639.5 578.8C606.9 570.7 576.3 544.2 566.2 517.7C556 491.2 570.2 450.5 578.4 419.9C586.5 389.4 592.6 354.7 615.1 334.4Z"/><path style="--well-d:0.5" d="M631.3 356.4C649.5 339.8 685.9 326.6 710.7 326.6C735.5 326.6 767 334.8 780.2 356.4C793.4 377.9 795.1 424.2 790.1 455.6C785.2 487 773.6 528.4 750.4 544.9C727.3 561.5 677.6 561.5 651.2 554.9C624.7 548.2 599.9 526.7 591.6 505.2C583.4 483.7 594.9 450.6 601.6 425.8C608.2 401 613.1 372.9 631.3 356.4Z"/><path style="--well-d:0.63" d="M647.2 377.8C661.3 365 689.5 354.7 708.7 354.7C727.9 354.7 752.2 361.1 762.5 377.8C772.7 394.4 774 430.3 770.1 454.6C766.3 479 757.3 511 739.4 523.8C721.5 536.6 683.1 536.6 662.6 531.5C642.1 526.4 622.9 509.7 616.5 493.1C610 476.4 619 450.8 624.1 431.6C629.3 412.4 633.1 390.6 647.2 377.8Z"/><path style="--well-d:0.75" d="M662.7 398.8C672.8 389.6 692.9 382.3 706.6 382.3C720.4 382.3 737.7 386.9 745.1 398.8C752.4 410.7 753.3 436.3 750.6 453.7C747.8 471.1 741.4 493.9 728.6 503.1C715.8 512.2 688.4 512.2 673.7 508.6C659.1 504.9 645.4 493 640.8 481.1C636.2 469.2 642.6 450.9 646.3 437.2C649.9 423.5 652.7 407.9 662.7 398.8Z"/><path style="--well-d:0.88" d="M678 419.4C684.1 413.9 696.3 409.5 704.7 409.5C713 409.5 723.5 412.2 728 419.4C732.4 426.7 733 442.2 731.3 452.7C729.6 463.3 725.7 477.1 718 482.7C710.2 488.2 693.6 488.2 684.7 486C675.8 483.8 667.5 476.6 664.7 469.4C661.9 462.2 665.8 451.1 668 442.7C670.3 434.4 671.9 425 678 419.4Z"/><path style="--well-d:1" d="M693.1 439.8C695.3 437.8 699.7 436.2 702.7 436.2C705.7 436.2 709.5 437.2 711.1 439.8C712.7 442.4 712.9 448 712.3 451.8C711.7 455.6 710.3 460.6 707.5 462.6C704.7 464.6 698.7 464.6 695.5 463.8C692.3 463 689.3 460.4 688.3 457.8C687.3 455.2 688.7 451.2 689.5 448.2C690.3 445.2 690.9 441.8 693.1 439.8Z"/></g></svg>
+        <svg class="visit__map-lines" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="visit__iso"><path style="--well-d:0" d="M-60 -60C36.7 -120 410 -90 520 -60C630 -30 593.3 55 600 120C606.7 185 588.3 271.7 560 330C531.7 388.3 485 438.3 430 470C375 501.7 295 520 230 520C165 520 88.3 506.7 40 470C-8.3 433.3 -43.3 388.3 -60 300C-76.7 211.7 -156.7 0 -60 -60Z"/><path style="--well-d:0.08" d="M-23 -30.4C63.8 -84.2 398.8 -57.3 497.5 -30.4C596.2 -3.5 563.3 72.8 569.3 131.1C575.3 189.5 558.8 267.3 533.4 319.6C508 372 466.1 416.8 416.7 445.3C367.4 473.7 295.6 490.1 237.3 490.1C178.9 490.1 110.1 478.2 66.7 445.3C23.4 412.3 -8 372 -23 292.7C-38 213.4 -109.8 23.5 -23 -30.4Z"/><path style="--well-d:0.17" d="M9 -4.7C87.2 -53.3 389.1 -29 478 -4.7C567 19.5 537.3 88.2 542.7 140.8C548.1 193.4 533.3 263.4 510.4 310.6C487.5 357.8 449.7 398.2 405.3 423.8C360.8 449.4 296.1 464.2 243.5 464.2C191 464.2 129 453.5 89.9 423.8C50.8 394.2 22.5 357.8 9 286.4C-4.4 214.9 -69.1 43.8 9 -4.7Z"/><path style="--well-d:0.25" d="M39.4 19.6C109.5 -23.9 379.9 -2.1 459.5 19.6C539.2 41.3 512.7 102.9 517.5 150C522.3 197 509 259.8 488.5 302.1C468 344.3 434.2 380.5 394.4 403.5C354.5 426.4 296.6 439.7 249.5 439.7C202.4 439.7 146.9 430 111.9 403.5C76.9 376.9 51.5 344.3 39.4 280.3C27.4 216.4 -30.6 63 39.4 19.6Z"/><path style="--well-d:0.33" d="M68.8 43.1C131 4.5 371 23.8 441.7 43.1C512.4 62.4 488.8 117 493.1 158.8C497.4 200.6 485.6 256.3 467.4 293.8C449.2 331.3 419.2 363.5 383.8 383.8C348.5 404.2 297 416 255.3 416C213.5 416 164.2 407.4 133.1 383.8C102.1 360.2 79.6 331.3 68.8 274.5C58.1 217.7 6.7 81.7 68.8 43.1Z"/><path style="--well-d:0.42" d="M97.5 66C152 32.2 362.3 49.1 424.3 66C486.2 82.9 465.6 130.8 469.3 167.5C473.1 204.1 462.8 252.9 446.8 285.8C430.8 318.6 404.5 346.8 373.6 364.6C342.6 382.5 297.5 392.8 260.9 392.8C224.3 392.8 181.1 385.3 153.8 364.6C126.6 344 106.9 318.6 97.5 268.9C88.1 219.1 43 99.8 97.5 66Z"/><path style="--well-d:0.5" d="M125.6 88.5C172.5 59.4 353.8 74 407.2 88.5C460.6 103.1 442.8 144.4 446 175.9C449.3 207.5 440.4 249.6 426.6 277.9C412.9 306.2 390.2 330.5 363.5 345.9C336.8 361.2 297.9 370.1 266.4 370.1C234.8 370.1 197.6 363.7 174.1 345.9C150.7 328.1 133.7 306.2 125.6 263.3C117.5 220.4 78.6 117.7 125.6 88.5Z"/><path style="--well-d:0.58" d="M153.2 110.6C192.7 86.1 345.4 98.4 390.4 110.6C435.4 122.9 420.4 157.7 423.1 184.2C425.9 210.8 418.4 246.3 406.8 270.1C395.2 294 376.1 314.4 353.6 327.4C331.1 340.3 298.4 347.8 271.8 347.8C245.2 347.8 213.9 342.4 194.1 327.4C174.3 312.4 160 294 153.2 257.9C146.4 221.7 113.7 135.2 153.2 110.6Z"/><path style="--well-d:0.67" d="M180.4 132.4C212.7 112.4 337.2 122.4 373.9 132.4C410.5 142.4 398.3 170.8 400.5 192.4C402.8 214.1 396.7 243 387.2 262.5C377.8 281.9 362.2 298.6 343.8 309.2C325.5 319.7 298.8 325.9 277.1 325.9C255.5 325.9 229.9 321.4 213.8 309.2C197.7 296.9 186 281.9 180.4 252.5C174.9 223 148.2 152.4 180.4 132.4Z"/><path style="--well-d:0.75" d="M207.3 153.9C232.3 138.4 329 146.2 357.5 153.9C386 161.7 376.5 183.7 378.2 200.5C380 217.4 375.2 239.8 367.9 254.9C360.5 270 348.5 283 334.2 291.2C320 299.4 299.2 304.1 282.4 304.1C265.6 304.1 245.7 300.7 233.2 291.2C220.7 281.7 211.6 270 207.3 247.2C203 224.3 182.3 169.5 207.3 153.9Z"/><path style="--well-d:0.83" d="M233.9 175.2C251.8 164.1 321 169.6 341.4 175.2C361.7 180.8 354.9 196.5 356.2 208.6C357.4 220.6 354 236.7 348.8 247.5C343.5 258.3 334.9 267.5 324.7 273.4C314.5 279.3 299.7 282.7 287.6 282.7C275.6 282.7 261.4 280.2 252.4 273.4C243.5 266.6 237 258.3 233.9 241.9C230.8 225.5 216 186.3 233.9 175.2Z"/><path style="--well-d:0.92" d="M260.2 196.3C271.1 189.5 313 192.9 325.4 196.3C337.7 199.6 333.6 209.2 334.3 216.5C335.1 223.8 333 233.5 329.8 240.1C326.7 246.6 321.4 252.2 315.2 255.8C309.1 259.4 300.1 261.4 292.8 261.4C285.5 261.4 276.9 259.9 271.4 255.8C266 251.7 262.1 246.6 260.2 236.7C258.3 226.8 249.4 203 260.2 196.3Z"/><path style="--well-d:1" d="M286.3 217.2C290.2 214.7 305.1 216 309.5 217.2C313.9 218.3 312.4 221.8 312.7 224.4C313 227 312.2 230.4 311.1 232.8C310 235.1 308.1 237.1 305.9 238.4C303.7 239.6 300.5 240.4 297.9 240.4C295.3 240.4 292.2 239.8 290.3 238.4C288.4 236.9 287 235.1 286.3 231.6C285.6 228 282.4 219.6 286.3 217.2Z"/></g><g class="visit__iso"><path style="--well-d:0" d="M560 260C596.7 226.7 670 200 720 200C770 200 833.3 216.7 860 260C886.7 303.3 890 396.7 880 460C870 523.3 846.7 606.7 800 640C753.3 673.3 653.3 673.3 600 660C546.7 646.7 496.7 603.3 480 560C463.3 516.7 486.7 450 500 400C513.3 350 523.3 293.3 560 260Z"/><path style="--well-d:0.13" d="M580.5 287.7C611.8 259.2 674.6 236.3 717.3 236.3C760.1 236.3 814.3 250.6 837.1 287.7C859.9 324.7 862.7 404.6 854.2 458.7C845.6 512.9 825.7 584.2 785.8 612.7C745.8 641.2 660.3 641.2 614.7 629.8C569.1 618.4 526.3 581.3 512.1 544.3C497.8 507.2 517.8 450.2 529.2 407.4C540.6 364.7 549.1 316.2 580.5 287.7Z"/><path style="--well-d:0.25" d="M598.2 311.6C625 287.3 678.5 267.8 715 267.8C751.5 267.8 797.8 280 817.2 311.6C836.7 343.3 839.1 411.4 831.8 457.6C824.5 503.9 807.5 564.7 773.4 589.1C739.4 613.4 666.4 613.4 627.4 603.7C588.5 593.9 552 562.3 539.8 530.7C527.7 499 544.7 450.3 554.4 413.8C564.2 377.3 571.5 336 598.2 311.6Z"/><path style="--well-d:0.38" d="M615.1 334.4C637.5 314 682.3 297.7 712.8 297.7C743.4 297.7 782.1 307.9 798.4 334.4C814.7 360.9 816.7 417.9 810.6 456.6C804.5 495.3 790.3 546.2 761.7 566.6C733.2 587 672.1 587 639.5 578.8C606.9 570.7 576.3 544.2 566.2 517.7C556 491.2 570.2 450.5 578.4 419.9C586.5 389.4 592.6 354.7 615.1 334.4Z"/><path style="--well-d:0.5" d="M631.3 356.4C649.5 339.8 685.9 326.6 710.7 326.6C735.5 326.6 767 334.8 780.2 356.4C793.4 377.9 795.1 424.2 790.1 455.6C785.2 487 773.6 528.4 750.4 544.9C727.3 561.5 677.6 561.5 651.2 554.9C624.7 548.2 599.9 526.7 591.6 505.2C583.4 483.7 594.9 450.6 601.6 425.8C608.2 401 613.1 372.9 631.3 356.4Z"/><path style="--well-d:0.63" d="M647.2 377.8C661.3 365 689.5 354.7 708.7 354.7C727.9 354.7 752.2 361.1 762.5 377.8C772.7 394.4 774 430.3 770.1 454.6C766.3 479 757.3 511 739.4 523.8C721.5 536.6 683.1 536.6 662.6 531.5C642.1 526.4 622.9 509.7 616.5 493.1C610 476.4 619 450.8 624.1 431.6C629.3 412.4 633.1 390.6 647.2 377.8Z"/><path style="--well-d:0.75" d="M662.7 398.8C672.8 389.6 692.9 382.3 706.6 382.3C720.4 382.3 737.7 386.9 745.1 398.8C752.4 410.7 753.3 436.3 750.6 453.7C747.8 471.1 741.4 493.9 728.6 503.1C715.8 512.2 688.4 512.2 673.7 508.6C659.1 504.9 645.4 493 640.8 481.1C636.2 469.2 642.6 450.9 646.3 437.2C649.9 423.5 652.7 407.9 662.7 398.8Z"/><path style="--well-d:0.88" d="M678 419.4C684.1 413.9 696.3 409.5 704.7 409.5C713 409.5 723.5 412.2 728 419.4C732.4 426.7 733 442.2 731.3 452.7C729.6 463.3 725.7 477.1 718 482.7C710.2 488.2 693.6 488.2 684.7 486C675.8 483.8 667.5 476.6 664.7 469.4C661.9 462.2 665.8 451.1 668 442.7C670.3 434.4 671.9 425 678 419.4Z"/><path style="--well-d:1" d="M693.1 439.8C695.3 437.8 699.7 436.2 702.7 436.2C705.7 436.2 709.5 437.2 711.1 439.8C712.7 442.4 712.9 448 712.3 451.8C711.7 455.6 710.3 460.6 707.5 462.6C704.7 464.6 698.7 464.6 695.5 463.8C692.3 463 689.3 460.4 688.3 457.8C687.3 455.2 688.7 451.2 689.5 448.2C690.3 445.2 690.9 441.8 693.1 439.8Z"/></g></svg>
         <p class="visit__pin m-text-4"><span>Isoline, 14 Wren Yard</span></p>
       </div>
-      <form data-8b-placeholder="form" class="visit__form" action="#" method="post" novalidate>
+      <form data-8b-placeholder="form" class="visit__form" action="#" method="post">
         <label class="m-text-4">Name<input class="m-field" type="text" name="name" autocomplete="name" required></label>
         <label class="m-text-4">Email<input class="m-field" type="email" name="email" autocomplete="email" required></label>
         <label class="m-text-4">Preferred day<select class="m-field" name="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></label>
@@ -1312,105 +1355,82 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </footer>
 
-<script data-8b-part="section-script:navigation">
-(() => {
-  const header = document.getElementById('navigation');
-  const openBtn = header.querySelector('.nav__menu');
-  const closeBtn = header.querySelector('.nav__close');
-  const overlay = header.querySelector('.nav__overlay');
-  let last = window.scrollY;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (overlay.hasAttribute('data-open')) { last = y; return; }
-    if (y > last + 2 && y > 160) header.setAttribute('data-hidden', '');
-    else if (y < last - 2 || y < 80) header.removeAttribute('data-hidden');
-    last = y;
-  }, { passive: true });
-  header.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
-  const setOpen = open => {
-    overlay.toggleAttribute('data-open', open);
-    openBtn.setAttribute('aria-expanded', String(open));
-    if (open) { window.motionKit?.wheel?.stop(); overlay.querySelector('a')?.focus(); }
-    else { window.motionKit?.wheel?.start(); openBtn.focus(); }
-  };
-  openBtn.addEventListener('click', () => setOpen(true));
-  closeBtn.addEventListener('click', () => setOpen(false));
-  overlay.addEventListener('click', event => { if (event.target.closest('a')) { overlay.removeAttribute('data-open'); openBtn.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); } });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && overlay.hasAttribute('data-open')) setOpen(false); });
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const section = document.getElementById('opening');
-  if (!('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([entry]) => section.toggleAttribute('data-offscreen', !entry.isIntersecting)).observe(section);
-})();
-</script>
-<script data-8b-part="section-script:visit">
-(() => {
-  const form = document.querySelector('#visit .visit__form');
-  const status = form.querySelector('.visit__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const ok = form.elements.name.value.trim() && /.+@.+\..+/.test(form.elements.email.value);
-    status.textContent = ok ? status.dataset.sent : status.dataset.missing;
-    if (ok) form.reset();
-  });
-})();
-</script>
 
-<script data-8b-part="motion-kit">
+<script data-8b-part="8b">
 (() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1424,50 +1444,35 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}.line:not(:last-child){margin-bottom:0}.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const sources = new WeakMap(), widths = new WeakMap();
-const graphemes = typeof Intl.Segmenter === 'function'
-? text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment)
-: text => [...text];
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
 const split = element => {
-const mode = element.getAttribute('data-8b-split');
-if (sources.has(element)) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
 const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
 while (walker.nextNode()) texts.push(walker.currentNode);
 let index = 0;
@@ -1479,11 +1484,8 @@ if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
 const word = span('w');
 if (mode === 'chars') {
 word.setAttribute('aria-hidden', 'true');
-for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
-} else {
-word.textContent = piece;
-if (mode === 'words') word.style.setProperty('--i', index++);
-}
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
 fragment.append(word);
 }
 node.replaceWith(fragment);
@@ -1494,22 +1496,17 @@ const lines = [];
 let top = null;
 for (const child of [...element.childNodes]) {
 const probe = child.nodeType === 1 ? child : null;
-const at = probe ? probe.getBoundingClientRect().top : top;
-if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
 if (!lines.length) lines.push([]);
 lines.at(-1).push(child);
 }
-lines.forEach((nodes, i) => {
-const line = span('line'), inner = span('line__in');
-line.style.setProperty('--i', i);
-nodes[0].before(line);
-inner.append(...nodes);
-line.append(inner);
-});
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
 index = lines.length;
 widths.set(element, element.clientWidth);
 }
 element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
 };
 const pending = [];
 let busy = false;
@@ -1518,102 +1515,67 @@ if (busy) return;
 const element = pending.shift();
 if (!element) return;
 busy = true;
-setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
 };
-const near = new IntersectionObserver(entries => entries.forEach(entry => {
-if (!entry.isIntersecting) return;
-near.unobserve(entry.target);
-pending.push(entry.target);
-drain();
-}), { rootMargin: '100% 0px 100% 0px' });
-(document.fonts?.ready ?? Promise.resolve()).then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
-kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
-if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
-}));
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:opening-fall">
-motionKit.scene('opening-fall', () => {
-  const section = document.getElementById('opening');
-  const stage = section.querySelector('.opening__stage');
-  const svg = section.querySelector('.opening__well');
-  const core = svg.querySelector('.m-well__band:last-of-type path');
-  const holder = section.querySelector('.opening__figure');
-  const box = core.getBBox();
-  motionKit.set(section, { '--opening-ox': `${box.x + box.width / 2}px`, '--opening-oy': `${box.y + box.height / 2}px` });
-  motionKit.measure(() => {
-    const ctm = svg.getScreenCTM();
-    const stageBox = stage.getBoundingClientRect();
-    const k = ctm.a;
-    const cx = ctm.e + (box.x + box.width / 2) * k - stageBox.left;
-    const cy = ctm.f + (box.y + box.height / 2) * k - stageBox.top;
-    const w = stageBox.width, h = stageBox.height;
-    const reach = Math.max(Math.hypot(cx, cy), Math.hypot(w - cx, cy), Math.hypot(cx, h - cy), Math.hypot(w - cx, h - cy));
-    const radius = Math.min(box.width, box.height) * k * .42;
-    motionKit.set(section, {
-      '--opening-reach': reach / radius * 1.08,
-      '--opening-fx': `${(cx - (holder.offsetLeft + holder.offsetWidth / 2)) * .8}px`,
-      '--opening-fy': `${(cy - (holder.offsetTop + holder.offsetHeight / 2)) * .8}px`
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:day-dial">
-motionKit.scene('day-dial', () => {
-  const section = document.getElementById('day');
-  const list = section.querySelector('.day__list');
-  const rows = [...list.querySelectorAll('.day__row')];
-  section.setAttribute('data-dialing', '');
-  motionKit.track(list, 'top 62%', 'bottom 62%', progress => {
-    const now = Math.min(rows.length - 1, Math.floor(progress * rows.length));
-    rows.forEach((row, i) => row.toggleAttribute('data-now', i === now));
-  });
-});
-</script>
-<script data-8b-part="scene-script:rules-dig">
-motionKit.scene('rules-dig', () => {
-  const rows = [...document.querySelectorAll('#rules .rules__row')];
-  motionKit.measure(() => rows.forEach(row => {
-    const [left, right] = row.children;
-    motionKit.set(row, { '--rules-gap': `${(row.offsetWidth - left.offsetWidth - right.offsetWidth) / 2 + 1}px` });
-  }));
-});
 </script>
 <!-- demo only: link to the template's page on 8b.com -->
 <div style="position:fixed;right:16px;bottom:16px;z-index:2147483647"><a class="m-btn" href="https://8b.com/templates/isoline/" target="_blank" rel="noopener"><span class="m-btn__label">Free 8B template. Get it →</span></a></div>
