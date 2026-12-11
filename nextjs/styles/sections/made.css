@@ -1,0 +1,29 @@
+/* section:made: from the HTML version's <style data-8b-part="section:made"> block */
+@layer template.sections {
+#made { padding-block: 7rem; }
+#made .made__head { display: grid; gap: 1.3rem; max-width: 40rem; margin-bottom: 3rem; }
+#made .made__head p { color: var(--color-3); }
+#made .made__table { width: 100%; border-collapse: collapse; }
+#made .made__table th { text-align: left; font-weight: 600; font-size: .875rem; color: var(--color-3); padding: 0 1rem .9rem 0; }
+#made .made__table td { padding: 1.3rem 1rem 1.3rem 0; border-top: 1px solid color-mix(in oklab, var(--color-2) 18%, transparent); vertical-align: middle; }
+#made .made__work { font-size: clamp(1.35rem, 2vw, 1.85rem); }
+#made .made__kind, #made .made__maker { color: var(--color-3); }
+#made .made__swatch { display: inline-flex; gap: 3px; align-items: center; margin-right: .6rem; vertical-align: -.15em; }
+#made .made__swatch span { width: .5rem; height: 1.1rem; border-radius: 2px; }
+#made .made__swatch[data-level="3"] span:nth-child(1) { background: var(--color-8); }
+#made .made__swatch[data-level="3"] span:nth-child(2) { background: color-mix(in oklab, var(--color-9) 50%, var(--color-8)); }
+#made .made__swatch[data-level="3"] span:nth-child(3) { background: var(--color-9); }
+#made .made__swatch[data-level="2"] span:nth-child(1) { background: var(--color-6); }
+#made .made__swatch[data-level="2"] span:nth-child(2) { background: color-mix(in oklab, var(--color-7) 50%, var(--color-6)); }
+#made .made__swatch[data-level="2"] span:nth-child(3) { background: var(--color-7); }
+#made .made__swatch[data-level="1"] span:nth-child(1) { background: var(--color-10); }
+#made .made__swatch[data-level="1"] span:nth-child(2) { background: color-mix(in oklab, var(--color-11) 50%, var(--color-10)); }
+#made .made__swatch[data-level="1"] span:nth-child(3) { background: var(--color-11); }
+@media (max-width: 759px) {
+  #made { padding-block: 5rem; }
+  #made .made__table thead { display: none; }
+  #made .made__table, #made .made__table tbody, #made .made__table tr, #made .made__table td { display: block; }
+  #made .made__table tr { padding-block: 1.2rem; border-top: 1px solid color-mix(in oklab, var(--color-2) 18%, transparent); }
+  #made .made__table td { border: 0; padding: .1rem 0; }
+}
+}

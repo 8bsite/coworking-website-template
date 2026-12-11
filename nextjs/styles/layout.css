@@ -1,0 +1,5 @@
+/* layout: from the HTML version's <style data-8b-part="layout"> block */
+@layer template.layout {
+.shell { width: min(100% - 2.5rem, 84rem); margin-inline: auto; }
+@media (min-width: 760px) { .shell { width: min(100% - 6vw, 84rem); } }
+}

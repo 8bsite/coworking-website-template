@@ -1,0 +1,37 @@
+/* scene:plans-deepen: from the HTML version's <style data-8b-part="scene:plans-deepen"> block */
+@layer template.scenes {
+[data-8b-live] #plans .m-well-2 { view-timeline: --plans-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #plans .m-well { view-timeline: --plans-t2 block; view-timeline-inset: 0; }
+[data-8b-live] #plans .m-well-3 { view-timeline: --plans-t3 block; view-timeline-inset: 0; }
+[data-8b-live] #plans .m-well-2 > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) > path, [data-8b-live] #plans .m-well > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10)) > path, [data-8b-live] #plans .m-well-3 > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-name: plans-g-m-well-band-path-opacity, plans-g-m-well-band-path-scale; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; transform-box: fill-box; transform-origin: 50% 50%; }
+[data-8b-live] #plans .m-well-2 > g:nth-of-type(2) > path { animation-timeline: --plans-t1; animation-range: cover 18vh cover calc(4.2857% + 15.0857vh); }
+[data-8b-live] #plans .m-well-2 > g:nth-of-type(3) > path { animation-timeline: --plans-t1; animation-range: cover calc(7.1429% + 13.1429vh) cover calc(11.4286% + 10.2286vh); }
+[data-8b-live] #plans .m-well-2 > g:nth-of-type(4) > path { animation-timeline: --plans-t1; animation-range: cover calc(14.2857% + 8.2857vh) cover calc(18.5714% + 5.3714vh); }
+[data-8b-live] #plans .m-well-2 > g:nth-of-type(5) > path { animation-timeline: --plans-t1; animation-range: cover calc(21.4286% + 3.4286vh) cover calc(25.7143% + 0.5143vh); }
+[data-8b-live] #plans .m-well > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10)) > path { animation-timeline: --plans-t2; }
+[data-8b-live] #plans .m-well > g:nth-of-type(2) > path { animation-range: cover 18vh cover calc(4.2857% + 15.0857vh); }
+[data-8b-live] #plans .m-well > g:nth-of-type(3) > path { animation-range: cover calc(7.1429% + 13.1429vh) cover calc(11.4286% + 10.2286vh); }
+[data-8b-live] #plans .m-well > g:nth-of-type(4) > path { animation-range: cover calc(14.2857% + 8.2857vh) cover calc(18.5714% + 5.3714vh); }
+[data-8b-live] #plans .m-well > g:nth-of-type(5) > path { animation-range: cover calc(21.4286% + 3.4286vh) cover calc(25.7143% + 0.5143vh); }
+[data-8b-live] #plans .m-well > g:nth-of-type(6) > path { animation-range: cover calc(28.5714% - 1.4286vh) cover calc(32.8571% - 4.3429vh); }
+[data-8b-live] #plans .m-well > g:nth-of-type(7) > path { animation-range: cover calc(35.7143% - 6.2857vh) cover calc(40% - 9.2vh); }
+[data-8b-live] #plans .m-well > g:nth-of-type(8) > path { animation-range: cover calc(42.8571% - 11.1429vh) cover calc(47.1429% - 14.0571vh); }
+[data-8b-live] #plans .m-well > g:nth-of-type(9) > path { animation-range: cover calc(50% - 16vh) cover calc(54.2857% - 18.9143vh); }
+[data-8b-live] #plans .m-well > g:nth-of-type(10) > path { animation-range: cover calc(57.1429% - 20.8571vh) cover calc(61.4286% - 23.7714vh); }
+[data-8b-live] #plans .m-well-3 > g:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-timeline: --plans-t3; }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(2) > path { animation-range: cover 18vh cover calc(4.2857% + 15.0857vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(3) > path { animation-range: cover calc(7.1429% + 13.1429vh) cover calc(11.4286% + 10.2286vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(4) > path { animation-range: cover calc(14.2857% + 8.2857vh) cover calc(18.5714% + 5.3714vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(5) > path { animation-range: cover calc(21.4286% + 3.4286vh) cover calc(25.7143% + 0.5143vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(6) > path { animation-range: cover calc(28.5714% - 1.4286vh) cover calc(32.8571% - 4.3429vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(7) > path { animation-range: cover calc(35.7143% - 6.2857vh) cover calc(40% - 9.2vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(8) > path { animation-range: cover calc(42.8571% - 11.1429vh) cover calc(47.1429% - 14.0571vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(9) > path { animation-range: cover calc(50% - 16vh) cover calc(54.2857% - 18.9143vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(10) > path { animation-range: cover calc(57.1429% - 20.8571vh) cover calc(61.4286% - 23.7714vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(11) > path { animation-range: cover calc(64.2857% - 25.7143vh) cover calc(68.5714% - 28.6286vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(12) > path { animation-range: cover calc(71.4286% - 30.5714vh) cover calc(75.7143% - 33.4857vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(13) > path { animation-range: cover calc(78.5714% - 35.4286vh) cover calc(82.8571% - 38.3429vh); }
+[data-8b-live] #plans .m-well-3 > g:nth-of-type(14) > path { animation-range: cover calc(85.7143% - 40.2857vh) cover calc(90% - 43.2vh); }
+@keyframes plans-g-m-well-band-path-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes plans-g-m-well-band-path-scale { 0% { scale: 0.86; } 100% { scale: 1; } }
+}

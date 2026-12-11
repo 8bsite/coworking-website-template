@@ -1,0 +1,24 @@
+/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+@layer template.sections {
+#navigation { position: fixed; z-index: 30; inset: 0 0 auto; background: var(--color-1); border-bottom: 1px solid color-mix(in oklab, var(--color-2) 12%, transparent); transition: translate .45s cubic-bezier(.3,.7,.2,1); }
+#navigation[data-hidden] { translate: 0 -105%; }
+#navigation .nav__bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.25rem; }
+#navigation .nav__brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--font-1); font-weight: 600; font-size: 1.45rem; letter-spacing: -.03em; }
+#navigation .nav__mark { width: 1.9rem; height: 1.9rem; }
+#navigation .nav__links { display: none; gap: 1.6rem; }
+#navigation .nav__links a { font-size: .95rem; font-weight: 500; }
+#navigation .nav__cta { display: none; min-height: 2.6rem; padding: .5rem 1.15rem; font-size: .95rem; }
+#navigation .nav__menu { width: 2.75rem; height: 2.75rem; }
+#navigation .nav__overlay { position: fixed; inset: 0; z-index: 40; display: none; flex-direction: column; gap: 2rem; padding: 1.25rem 1.25rem 2rem; background: var(--color-1); overflow-y: auto; }
+#navigation .nav__overlay[data-open] { display: flex; }
+#navigation .nav__overlay-top { display: flex; justify-content: space-between; align-items: center; }
+#navigation .nav__overlay-links { display: grid; gap: .4rem; }
+#navigation .nav__overlay-links a { font-family: var(--font-1); font-size: 2.4rem; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; text-decoration: none; }
+#navigation .nav__close .m-iconbtn__icon { height: 0; border-block-width: 1px; border-top: 2px solid currentColor; border-bottom: 0; rotate: 45deg; position: relative; }
+#navigation .nav__close .m-iconbtn__icon::after { content: ""; position: absolute; inset: -2px 0 auto; border-top: 2px solid currentColor; rotate: -90deg; }
+@media (min-width: 1000px) {
+  #navigation .nav__links { display: flex; }
+  #navigation .nav__cta { display: inline-flex; }
+  #navigation .nav__menu { display: none; }
+}
+}

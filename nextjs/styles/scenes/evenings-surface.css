@@ -1,0 +1,8 @@
+/* scene:evenings-surface: from the HTML version's <style data-8b-part="scene:evenings-surface"> block */
+@layer template.scenes {
+[data-8b-live] #evenings .evenings__list > .evenings__row { view-timeline: --evenings-item block; view-timeline-inset: 0; animation-name: evenings-li-evenings-row-backgroundcolor, evenings-li-evenings-row-color; animation-timeline: --evenings-item; animation-range: cover 0% cover 100%; animation-timing-function: linear, cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
+[data-8b-live] #evenings .evenings__list > .evenings__row > .shell > .evenings__date { animation-name: evenings-p-evenings-date-translate; animation-timeline: --evenings-item; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes evenings-li-evenings-row-backgroundcolor { 0% { background-color: var(--color-11); } 50% { background-color: var(--color-7); } 67.5% { background-color: var(--color-7); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { background-color: var(--color-6); } }
+@keyframes evenings-li-evenings-row-color { 0% { color: var(--color-4); } 50% { color: var(--color-4); } 67.5% { color: var(--color-4); } 100% { color: var(--color-2); } }
+@keyframes evenings-p-evenings-date-translate { 0% { translate: 0px 36px; } 100% { translate: 0px -36px; } }
+}

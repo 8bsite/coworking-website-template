@@ -1,0 +1,23 @@
+/* scene:opening-fall: from the HTML version's <style data-8b-part="scene:opening-fall"> block */
+@layer template.scenes {
+@property --opening-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-on { syntax: '<number>'; inherits: false; initial-value: 1; }
+[data-8b-live] { --ease-power3-in: linear(0, 0, 0, 0, 0.0001, 0.0002, 0.0005, 0.0009, 0.0016, 0.0026, 0.0039, 0.0057, 0.0081, 0.0112, 0.015, 0.0198, 0.0256, 0.0326, 0.041, 0.0509, 0.0625, 0.076, 0.0915, 0.1093, 0.1296, 0.1526, 0.1785, 0.2076, 0.2401, 0.2763, 0.3164, 0.3608, 0.4096, 0.4632, 0.522, 0.5862, 0.6561, 0.7321, 0.8145, 0.9037, 1); }
+[data-8b-live] #opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #opening .opening__well .m-well__band > path { transform-box: view-box; transform-origin: var(--opening-ox, 77%) var(--opening-oy, 36.4%); scale: calc(1 + (var(--opening-reach, 1) - 1) * pow(var(--well-d), 2.4) * var(--opening-p) * var(--opening-on)); rotate: calc(-16deg * var(--well-d) * var(--opening-p) * var(--opening-on)); animation-name: opening-fall-open, opening-fall-rest; animation-timeline: --opening-t1; animation-range: cover 100vh cover calc(72.549% - 45.098vh), cover calc(76.4706% - 52.9412vh) cover calc(76.4706% - 52.9412vh + 1px); animation-timing-function: var(--ease-power3-in), linear; animation-fill-mode: both; }
+[data-8b-live] #opening .opening__well .m-well__band:last-of-type > path { animation-name: opening-fall-open; }
+[data-8b-live] #opening .opening__figure-move { animation-name: opening-fall-figure, opening-fall-fade; animation-timeline: --opening-t1; animation-range: cover 100vh cover calc(49.0196% + 1.9608vh), cover calc(43.1373% + 13.7255vh) cover calc(54.902% - 9.8039vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333), linear; animation-fill-mode: both; }
+[data-8b-live] #opening .opening__copy { animation-name: opening-fall-lift, opening-fall-fade; animation-timeline: --opening-t1; animation-range: cover calc(3.9216% + 92.1569vh) cover calc(37.2549% + 25.4902vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
+[data-8b-live] #opening .opening__second [data-line] { animation-name: opening-fall-line; animation-timeline: --opening-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
+[data-8b-live] #opening .opening__statement { animation-range: cover calc(68.6275% - 37.2549vh) cover calc(88.2353% - 76.4706vh); }
+[data-8b-live] #opening .opening__note { animation-range: cover calc(74.5098% - 49.0196vh) cover calc(94.1176% - 88.2353vh); }
+[data-8b-live] #opening .opening__depths { animation-range: cover calc(80.3922% - 60.7843vh) cover calc(100% - 100vh); }
+[data-8b-live] #manifesto { animation-name: opening-fall-ground; animation-timeline: --opening-t1; animation-range: cover calc(72.549% - 45.098vh) cover calc(75.4902% - 50.9804vh); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes opening-fall-open { 0% { --opening-p: 0; } 100% { --opening-p: 1; } }
+@keyframes opening-fall-rest { 0% { --opening-on: 1; } 100% { --opening-on: 0; } }
+@keyframes opening-fall-figure { 0% { translate: 0px 0px; scale: 1; } 100% { translate: var(--opening-fx, 0px) var(--opening-fy, 0px); scale: 0.22; } }
+@keyframes opening-fall-fade { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes opening-fall-lift { 0% { translate: 0px 0px; } 100% { translate: 0px -16vh; } }
+@keyframes opening-fall-line { 0% { translate: 0px 70px; opacity: 0; } 100% { translate: 0px 0px; opacity: 1; } }
+@keyframes opening-fall-ground { 0% { background-color: transparent; } 100% { background-color: var(--color-7); } }
+}

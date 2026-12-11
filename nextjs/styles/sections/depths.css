@@ -1,0 +1,29 @@
+/* section:depths: from the HTML version's <style data-8b-part="section:depths"> block */
+@layer template.sections {
+#depths { position: relative; background: linear-gradient(var(--color-5), color-mix(in oklab, var(--color-5) 70%, var(--color-1))); padding-block: 7rem 6rem; }
+#depths .depths__head { display: grid; gap: 1.4rem; max-width: 40rem; }
+#depths .depths__head p { color: var(--color-3); }
+#depths .depths__wall { position: relative; overflow: hidden; margin-top: 2.5rem; padding-top: 14vh; padding-bottom: 2rem; }
+#depths .depths__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; align-items: start; }
+#depths .depths__item:nth-child(2) { padding-top: 10vh; }
+#depths .depths__item:nth-child(3) { padding-top: 20vh; }
+#depths .depths__sheet { aspect-ratio: 3 / 4; }
+#depths .poster__well { position: absolute; inset: 0; width: 100%; height: 100%; }
+#depths .depths__figure { position: absolute; }
+#depths .depths__item:nth-child(1) .depths__figure { left: 2%; bottom: 0; width: 66%; height: 66%; }
+#depths .depths__item:nth-child(1) .depths__figure img { object-position: 52% 30%; }
+#depths .depths__item:nth-child(2) .depths__figure { right: -6%; top: 34%; width: 78%; height: 60%; }
+#depths .depths__item:nth-child(2) .depths__figure img { object-position: 48% 50%; }
+#depths .depths__item:nth-child(3) .depths__figure { left: 0; bottom: 0; width: 86%; height: 62%; }
+#depths .depths__item:nth-child(3) .depths__figure img { object-position: 64% 20%; }
+#depths .depths__caption { margin-top: 1.6rem; display: grid; gap: .55rem; justify-items: start; }
+#depths .depths__caption p { color: var(--color-3); max-width: 24rem; }
+@media (max-width: 759px) {
+  #depths { padding-block: 5rem 4rem; }
+  #depths .depths__wall { padding-top: 9vh; }
+  #depths .depths__list { grid-template-columns: 1fr; gap: 4.5rem; }
+  #depths .depths__item:nth-child(n) { padding-top: 0; width: 84%; }
+  #depths .depths__item:nth-child(2) { justify-self: end; }
+  #depths .m-print__clip::before { height: 5.5rem; background: linear-gradient(to top, color-mix(in oklab, var(--color-2) 55%, transparent) 40%, transparent); }
+}
+}

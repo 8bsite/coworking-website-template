@@ -1,0 +1,23 @@
+/* tokens: from the HTML version's <style data-8b-part="tokens"> block */
+@layer template.tokens {
+:root {
+  --color-1: #eceeef;
+  --color-2: #14171b;
+  --color-3: #4a5059;
+  --color-4: #fbfcfc;
+  --color-5: #d3d6d9;
+  --color-6: #93d9e4;
+  --color-7: #155386;
+  --color-8: #f6d88c;
+  --color-9: #e2580e;
+  --color-10: #cdbef2;
+  --color-11: #8b3887;
+  --font-1: "Funnel Display", "Funnel Display Fallback", Arial, sans-serif;
+  --font-2: "Host Grotesk", "Host Grotesk Fallback", Arial, sans-serif;
+  --radius-1: 999px;
+  --shadow-1: 0 0 0 0 var(--color-6), 0 0 0 0 var(--color-7), 0 0 0 0 var(--color-6);
+  --shadow-2: 0 0 0 3px var(--color-6), 0 0 0 6px var(--color-7), 0 0 0 9px var(--color-6);
+  --shadow-3: 0 1.4rem 2.6rem -1.2rem color-mix(in oklab, var(--color-2) 45%, transparent), 0 .2rem .5rem color-mix(in oklab, var(--color-2) 12%, transparent);
+  --shadow-4: inset 0 0 0 3px var(--color-6), inset 0 0 0 6px var(--color-7);
+}
+}

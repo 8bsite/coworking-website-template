@@ -1,0 +1,25 @@
+/* section:evenings: from the HTML version's <style data-8b-part="section:evenings"> block */
+@layer template.sections {
+#evenings { padding-block: 7rem 0; }
+#evenings .evenings__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4vw; align-items: end; margin-bottom: 3.5rem; }
+#evenings .evenings__text { display: grid; gap: 1.3rem; }
+#evenings .evenings__text p { color: var(--color-3); }
+#evenings .evenings__print { width: min(100%, 27rem); justify-self: end; rotate: 1.5deg; }
+#evenings .evenings__print .m-print__sheet { aspect-ratio: 3 / 2; }
+#evenings .evenings__print img { width: 100%; height: 100%; object-fit: cover; }
+#evenings .evenings__print .m-print__clip::before { height: 1rem; }
+#evenings .evenings__list { display: grid; }
+#evenings .evenings__row { background: var(--color-7); color: var(--color-4); border-top: 1px solid color-mix(in oklab, var(--color-6) 40%, transparent); }
+#evenings .evenings__inner { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 14rem; gap: 2rem; align-items: start; padding-block: 3.2rem; }
+#evenings .evenings__date { display: grid; gap: .2rem; }
+#evenings .evenings__day { font-family: var(--font-1); font-size: 2.6rem; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+#evenings .evenings__title { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+#evenings .evenings__meta { display: grid; gap: .3rem; justify-items: start; }
+#evenings .evenings__row :focus-visible { outline-color: currentColor; }
+@media (max-width: 759px) {
+  #evenings { padding-block: 5rem 0; }
+  #evenings .evenings__head { grid-template-columns: 1fr; }
+  #evenings .evenings__print { justify-self: start; width: 80%; }
+  #evenings .evenings__inner { grid-template-columns: 1fr; gap: 1rem; padding-block: 2.4rem; }
+}
+}

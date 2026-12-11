@@ -1,0 +1,23 @@
+/* scene:day-dial: from the HTML version's <style data-8b-part="scene:day-dial"> block */
+@property --day-well-rim { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --day-well-core { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --day-x { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --day-y { syntax: '<number>'; inherits: false; initial-value: 0; }
+@layer template.scenes {
+[data-8b-live] #day .day__row { transition: opacity .4s; }
+[data-8b-live] #day[data-dialing] .day__row:not([data-now]) { opacity: .5; }
+[data-8b-live] #day { timeline-scope: --day-list; }
+[data-8b-live] #day .day__list { view-timeline: --day-list block; }
+[data-8b-live] #day .day__well .m-well__band { --day-f: calc((0.45 + 0.3 * (1 - pow(var(--well-d), 1.3))) / 3); --well-rim: var(--day-well-rim); --well-core: var(--day-well-core); animation-name: day-colours; animation-timeline: --day-list; animation-range: cover calc(38vh + (100% - 100vh) * var(--day-f)) cover calc(38vh + (100% - 100vh) * (var(--day-f) + 0.74)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #day .day__well .m-well__band > path { translate: calc(190px * pow(var(--well-d), 1.3) * var(--day-x)) calc(150px * pow(var(--well-d), 1.3) * var(--day-y)); animation-name: day-drift-x, day-drift-y; animation-timeline: --day-list; animation-range: cover 38vh cover calc(100% - 62vh); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes day-colours {
+  0% { --day-well-rim: var(--color-8); --day-well-core: var(--color-9); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  9.9099% { --day-well-rim: var(--color-6); --day-well-core: var(--color-7); }
+  45.045% { --day-well-rim: var(--color-6); --day-well-core: var(--color-7); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  54.955% { --day-well-rim: var(--color-10); --day-well-core: var(--color-11); }
+  90.09% { --day-well-rim: var(--color-10); --day-well-core: var(--color-11); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { --day-well-rim: var(--color-8); --day-well-core: var(--color-9); }
+}
+@keyframes day-drift-x { 0% { --day-x: -1; } 40% { --day-x: 0; } 60% { --day-x: 0; } 100% { --day-x: 1; } }
+@keyframes day-drift-y { 0% { --day-y: 1; animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1); } 40% { --day-y: 0; } 60% { --day-y: 0; animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0); } 100% { --day-y: 1; } }
+}

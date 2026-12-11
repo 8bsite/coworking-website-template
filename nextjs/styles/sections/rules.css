@@ -1,0 +1,35 @@
+/* section:rules: from the HTML version's <style data-8b-part="section:rules"> block */
+@layer template.sections {
+#rules { padding-block: 7rem 6rem; }
+#rules .rules__head { display: grid; gap: 1.3rem; max-width: 40rem; margin-bottom: 3rem; }
+#rules .rules__head p { color: var(--color-3); }
+#rules .rules__stage { position: relative; }
+#rules .rules__strata { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-rows: repeat(9, 1fr); pointer-events: none; }
+#rules .rules__row { position: relative; display: flex; justify-content: space-between; }
+#rules .rules__half { width: calc((1 - var(--rules-open)) * 50%); height: 100%; }
+#rules .rules__row:nth-child(1) .rules__half { background: var(--color-8); }
+#rules .rules__row:nth-child(2) .rules__half { background: color-mix(in oklab, var(--color-9) 50%, var(--color-8)); }
+#rules .rules__row:nth-child(3) .rules__half { background: var(--color-9); }
+#rules .rules__row:nth-child(4) .rules__half { background: var(--color-6); }
+#rules .rules__row:nth-child(5) .rules__half { background: color-mix(in oklab, var(--color-7) 50%, var(--color-6)); }
+#rules .rules__row:nth-child(6) .rules__half { background: var(--color-7); }
+#rules .rules__row:nth-child(7) .rules__half { background: var(--color-10); }
+#rules .rules__row:nth-child(8) .rules__half { background: color-mix(in oklab, var(--color-11) 50%, var(--color-10)); }
+#rules .rules__row:nth-child(9) .rules__half { background: var(--color-11); }
+#rules .rules__list { position: relative; display: grid; }
+#rules .rules__rule { min-height: 27vh; display: grid; place-content: center; justify-items: center; gap: .8rem; text-align: center; padding-block: 1.5rem; }
+#rules .rules__rule:nth-child(1) .m-text-6 { max-width: 26vw; }
+#rules .rules__rule:nth-child(2) .m-text-6 { max-width: 22vw; }
+#rules .rules__rule:nth-child(3) .m-text-6 { max-width: 15vw; }
+#rules .rules__rule .m-text-6 { font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
+#rules .rules__rule p.m-text { color: var(--color-3); max-width: 19rem; font-size: .95rem; }
+#rules .rules__rule:nth-child(3) p.m-text { max-width: 14vw; }
+@media (max-width: 759px) {
+  #rules { padding-block: 5rem 4rem; }
+  #rules .rules__half { width: calc((1 - var(--rules-open)) * 34%); }
+  #rules .rules__rule { min-height: 30vh; }
+  #rules .rules__rule:nth-child(1) .m-text-6, #rules .rules__rule:nth-child(1) p.m-text { max-width: 60vw; }
+  #rules .rules__rule:nth-child(2) .m-text-6, #rules .rules__rule:nth-child(2) p.m-text { max-width: 54vw; }
+  #rules .rules__rule:nth-child(3) .m-text-6, #rules .rules__rule:nth-child(3) p.m-text { max-width: 44vw; }
+}
+}

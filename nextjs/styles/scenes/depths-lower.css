@@ -1,0 +1,128 @@
+/* scene:depths-lower: from the HTML version's <style data-8b-part="scene:depths-lower"> block */
+@layer template.scenes {
+[data-8b-live] { --ease-power1-inout: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); }
+[data-8b-live] #depths .depths__list > .depths__item > .depths__hang { animation-fill-mode: both; transform: none; }
+[data-8b-live] #depths .depths__list > .depths__item > .depths__hang > .m-print { animation-timing-function: linear; animation-fill-mode: both; transform: none; transform-origin: 50% 0%; }
+[data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(3), :nth-of-type(4)) > path, [data-8b-live] #depths .m-well > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10)) > path, [data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(14)) > path, [data-8b-live] #depths .m-well-3 > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8)) > path, [data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(12), :nth-of-type(13)) > path, [data-8b-live] #depths .m-well > g:is(:nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path, [data-8b-live] #depths .m-well-3 > g:is(:nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-name: depths-g-m-well-band-path-opacity; }
+[data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(3), :nth-of-type(4)) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well > g:nth-of-type(3) > path { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-2 > g:nth-of-type(5) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well > g:nth-of-type(4) > path, [data-8b-live] #depths .m-well-3 > g:nth-of-type(3) > path { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-2 > g:nth-of-type(6) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well > g:nth-of-type(5) > path { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-2 > g:nth-of-type(7) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-3 > g:nth-of-type(4) > path { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-2 > g:nth-of-type(8) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well > g:nth-of-type(6) > path, [data-8b-live] #depths .m-well-3 > g:nth-of-type(5) > path { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-2 > g:nth-of-type(9) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well > g:nth-of-type(7) > path { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-2 > g:nth-of-type(10) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-3 > g:nth-of-type(6) > path, [data-8b-live] #depths .m-well > g:nth-of-type(8) > path { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-2 > g:nth-of-type(11) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-3 > g:nth-of-type(7) > path, [data-8b-live] #depths .m-well > g:nth-of-type(9) > path { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-2 > g:is(:nth-of-type(12), :nth-of-type(13)) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well > g:nth-of-type(10) > path, [data-8b-live] #depths .m-well-3 > g:nth-of-type(8) > path { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well-2 > g:nth-of-type(14) > path { animation-timeline: --depths-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #depths .m-well > g:is(:nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path, [data-8b-live] #depths .m-well-3 > g:is(:nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes depths-div-depths-hang-translate-d { 0% { translate: 0px var(--depths-div-depths-hang-translate-from-2, -10vh); } 100% { translate: 0px 0px; } }
+@keyframes depths-div-depths-hang-translate-m { 0% { translate: 0px -5vh; } 100% { translate: 0px 0px; } }
+@keyframes depths-figure-m-print-rotate-d { 0% { rotate: 0deg; } 8.02% { rotate: -0.202deg; } 16.02% { rotate: -0.794deg; } 24.02% { rotate: -1.737deg; } 33.3534% { rotate: -3.195deg; } 43.3534% { rotate: -0.273deg; } 50% { rotate: 1.8deg; } 66.6866% { rotate: -0.799deg; } 83.3334% { rotate: -0.214deg; } 96.6666% { rotate: -0.009deg; } 100% { rotate: 0deg; } }
+@keyframes depths-figure-m-print-rotate-m { 0% { rotate: 0deg; } 6.6667% { rotate: -0.14deg; } 13.3333% { rotate: -0.553deg; } 21.6667% { rotate: -1.426deg; } 31.26% { rotate: -2.846deg; } 33.3433% { rotate: -3.197deg; } 43.3333% { rotate: -0.279deg; } 50.01% { rotate: 1.798deg; } 66.6767% { rotate: -0.8deg; } 85% { rotate: -0.174deg; } 100% { rotate: 0deg; } }
+@keyframes depths-g-m-well-band-path-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes depths-figure-m-print-rotate-2-d { 0% { rotate: 0deg; } 7.2222% { rotate: 0.164deg; } 13.35% { rotate: 0.555deg; } 21.4055% { rotate: 1.393deg; } 29.4612% { rotate: 2.551deg; } 33.35% { rotate: 3.196deg; } 44.15% { rotate: 0.028deg; } 48.9055% { rotate: -1.456deg; } 51.6667% { rotate: -1.528deg; } 66.6833% { rotate: 0.799deg; } 85% { rotate: 0.174deg; } 100% { rotate: 0deg; } }
+@keyframes depths-figure-m-print-rotate-2-m { 0% { rotate: 0deg; } 6.6667% { rotate: 0.14deg; } 13.3333% { rotate: 0.553deg; } 21.6667% { rotate: 1.426deg; } 31.26% { rotate: 2.846deg; } 33.3433% { rotate: 3.197deg; } 43.3333% { rotate: 0.279deg; } 50.01% { rotate: -1.798deg; } 66.6767% { rotate: 0.8deg; } 85% { rotate: 0.174deg; } 100% { rotate: 0deg; } }
+@keyframes depths-figure-m-print-rotate-3 { 0% { rotate: 0deg; } 7.8714% { rotate: -0.195deg; } 14.7619% { rotate: -0.676deg; } 22.8714% { rotate: -1.582deg; } 32.1571% { rotate: -2.997deg; } 33.3476% { rotate: -3.196deg; } 44.0619% { rotate: -0.055deg; } 49.7761% { rotate: 1.73deg; } 50.4761% { rotate: 1.722deg; } 66.681% { rotate: -0.799deg; } 83.8096% { rotate: -0.203deg; } 100% { rotate: 0deg; } }
+@media (min-width: 760px) {
+  [data-8b-live] #depths .depths__wall { view-timeline: --depths-t1 block; view-timeline-inset: 0; }
+  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang, [data-8b-live] #depths .depths__list > .depths__item > .depths__hang > .m-print, [data-8b-live] #depths .m-well > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path, [data-8b-live] #depths .m-well-3 > g:is(:nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6), :nth-of-type(7), :nth-of-type(8), :nth-of-type(9), :nth-of-type(10), :nth-of-type(11), :nth-of-type(12), :nth-of-type(13), :nth-of-type(14)) > path { animation-timeline: --depths-t1; }
+  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang { animation-name: depths-div-depths-hang-translate-d; animation-range: cover calc(18vh - 3.6vh * var(--i) + 4% * var(--i)) cover calc(50% + 14% * var(--i) - 27vh - 12.6vh * var(--i)); animation-timing-function: var(--ease-power1-inout); }
+  [data-8b-live] #depths .depths__list > li:first-of-type > .depths__hang { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang > .m-print { animation-range: cover calc(18vh - 3.6vh * var(--i) + 4% * var(--i)) cover calc(50% + 14% * var(--i) - 27vh - 12.6vh * var(--i)); }
+  [data-8b-live] #depths .depths__list > li:nth-of-type(1) > .depths__hang > .m-print { animation-name: depths-figure-m-print-rotate-d; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(3) > path { animation-range: cover calc(4% + 14.4vh) cover calc(8% + 10.8vh); }
+  [data-8b-live] #depths .depths__list > li:nth-of-type(2) > .depths__hang > .m-print { animation-name: depths-figure-m-print-rotate-2-d; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(4) > path { animation-range: cover calc(7.1667% + 11.55vh) cover calc(11.1667% + 7.95vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(3) > path { animation-range: cover calc(8% + 10.8vh) cover calc(12% + 7.2vh); }
+  [data-8b-live] #depths .depths__list > li:nth-of-type(3) > .depths__hang > .m-print { animation-name: depths-figure-m-print-rotate-3; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(5) > path { animation-range: cover calc(10.3333% + 8.7vh) cover calc(14.3333% + 5.1vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(4) > path, [data-8b-live] #depths .m-well-3 > g:nth-of-type(3) > path { animation-range: cover calc(12% + 7.2vh) cover calc(16% + 3.6vh); }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(6) > path { animation-range: cover calc(13.5% + 5.85vh) cover calc(17.5% + 2.25vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(5) > path { animation-range: cover calc(16% + 3.6vh) cover 20%; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(7) > path { animation-range: cover calc(16.6667% + 3vh) cover calc(20.6667% - 0.6vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(4) > path { animation-range: cover calc(16.8333% + 2.85vh) cover calc(20.8333% - 0.75vh); }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(8) > path { animation-range: cover calc(19.8333% + 0.15vh) cover calc(23.8333% - 3.45vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(6) > path { animation-range: cover 20% cover calc(24% - 3.6vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(5) > path { animation-range: cover calc(21.6667% - 1.5vh) cover calc(25.6667% - 5.1vh); }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(9) > path { animation-range: cover calc(23% - 2.7vh) cover calc(27% - 6.3vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(7) > path { animation-range: cover calc(24% - 3.6vh) cover calc(28% - 7.2vh); }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(10) > path { animation-range: cover calc(26.1667% - 5.55vh) cover calc(30.1667% - 9.15vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(6) > path { animation-range: cover calc(26.5% - 5.85vh) cover calc(30.5% - 9.45vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(8) > path { animation-range: cover calc(28% - 7.2vh) cover calc(32% - 10.8vh); }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(11) > path { animation-range: cover calc(29.3333% - 8.4vh) cover calc(33.3333% - 12vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(7) > path { animation-range: cover calc(31.3333% - 10.2vh) cover calc(35.3333% - 13.8vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(9) > path { animation-range: cover calc(32% - 10.8vh) cover calc(36% - 14.4vh); }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(12) > path { animation-range: cover calc(32.5% - 11.25vh) cover calc(36.5% - 14.85vh); }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(13) > path { animation-range: cover calc(35.6667% - 14.1vh) cover calc(39.6667% - 17.7vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(10) > path { animation-range: cover calc(36% - 14.4vh) cover calc(40% - 18vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(8) > path { animation-range: cover calc(36.1667% - 14.55vh) cover calc(40.1667% - 18.15vh); }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(14) > path { animation-range: cover calc(38.8333% - 16.95vh) cover calc(42.8333% - 20.55vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(11) > path { animation-range: cover calc(40% - 18vh) cover calc(44% - 21.6vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(9) > path { animation-range: cover calc(41% - 18.9vh) cover calc(45% - 22.5vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(12) > path { animation-range: cover calc(44% - 21.6vh) cover calc(48% - 25.2vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(10) > path { animation-range: cover calc(45.8333% - 23.25vh) cover calc(49.8333% - 26.85vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(13) > path { animation-range: cover calc(48% - 25.2vh) cover calc(52% - 28.8vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(11) > path { animation-range: cover calc(50.6667% - 27.6vh) cover calc(54.6667% - 31.2vh); }
+  [data-8b-live] #depths .m-well > g:nth-of-type(14) > path { animation-range: cover calc(52% - 28.8vh) cover calc(56% - 32.4vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(12) > path { animation-range: cover calc(55.5% - 31.95vh) cover calc(59.5% - 35.55vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(13) > path { animation-range: cover calc(60.3333% - 36.3vh) cover calc(64.3333% - 39.9vh); }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(14) > path { animation-range: cover calc(65.1667% - 40.65vh) cover calc(69.1667% - 44.25vh); }
+}
+@media (max-width: 759px) {
+  [data-8b-live] #depths .depths__wall { overflow-x: clip; overflow-y: clip; }
+  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang { animation-name: depths-div-depths-hang-translate-m; animation-range: cover 5vh cover 65vh; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  [data-8b-live] #depths .depths__list > .depths__item > .depths__hang > .m-print { view-timeline-inset: 0; animation-range: cover 5vh cover 65vh; }
+  [data-8b-live] #depths .depths__list > li:nth-of-type(1) > .depths__hang > .m-print { view-timeline: --depths-t1 block; animation-name: depths-figure-m-print-rotate-m; animation-timeline: --depths-t1; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(3) > path { animation-range: cover 8vh cover 11vh; }
+  [data-8b-live] #depths .depths__list > li:nth-of-type(2) > .depths__hang > .m-print { view-timeline: --depths-t2 block; animation-name: depths-figure-m-print-rotate-2-m; animation-timeline: --depths-t2; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(4) > path { animation-range: cover 12.25vh cover 15.25vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(3) > path { animation-timeline: --depths-t2; animation-range: cover 8vh cover 11vh; }
+  [data-8b-live] #depths .depths__list > li:nth-of-type(3) > .depths__hang > .m-print { view-timeline: --depths-t3 block; animation-name: depths-figure-m-print-rotate-m; animation-timeline: --depths-t3; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(5) > path { animation-range: cover 16.5vh cover 19.5vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(4) > path { animation-timeline: --depths-t2; animation-range: cover 12.25vh cover 15.25vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(3) > path { animation-timeline: --depths-t3; animation-range: cover 8vh cover 11vh; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(6) > path { animation-range: cover 20.75vh cover 23.75vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(5) > path { animation-timeline: --depths-t2; animation-range: cover 16.5vh cover 19.5vh; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(7) > path { animation-range: cover 25vh cover 28vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(4) > path { animation-timeline: --depths-t3; animation-range: cover 12.25vh cover 15.25vh; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(8) > path { animation-range: cover 29.25vh cover 32.25vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(6) > path { animation-timeline: --depths-t2; animation-range: cover 20.75vh cover 23.75vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(5) > path { animation-timeline: --depths-t3; animation-range: cover 16.5vh cover 19.5vh; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(9) > path { animation-range: cover 33.5vh cover 36.5vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(7) > path { animation-timeline: --depths-t2; animation-range: cover 25vh cover 28vh; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(10) > path { animation-range: cover 37.75vh cover 40.75vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(6) > path { animation-timeline: --depths-t3; animation-range: cover 20.75vh cover 23.75vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(8) > path { animation-timeline: --depths-t2; animation-range: cover 29.25vh cover 32.25vh; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(11) > path { animation-range: cover 42vh cover 45vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(7) > path { animation-timeline: --depths-t3; animation-range: cover 25vh cover 28vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(9) > path { animation-timeline: --depths-t2; animation-range: cover 33.5vh cover 36.5vh; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(12) > path { animation-range: cover 46.25vh cover 49.25vh; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(13) > path { animation-range: cover 50.5vh cover 53.5vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(10) > path { animation-timeline: --depths-t2; animation-range: cover 37.75vh cover 40.75vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(8) > path { animation-timeline: --depths-t3; animation-range: cover 29.25vh cover 32.25vh; }
+  [data-8b-live] #depths .m-well-2 > g:nth-of-type(14) > path { animation-range: cover 54.75vh cover 57.75vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(11) > path { animation-timeline: --depths-t2; animation-range: cover 42vh cover 45vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(9) > path { animation-timeline: --depths-t3; animation-range: cover 33.5vh cover 36.5vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(12) > path { animation-timeline: --depths-t2; animation-range: cover 46.25vh cover 49.25vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(10) > path { animation-timeline: --depths-t3; animation-range: cover 37.75vh cover 40.75vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(13) > path { animation-timeline: --depths-t2; animation-range: cover 50.5vh cover 53.5vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(11) > path { animation-timeline: --depths-t3; animation-range: cover 42vh cover 45vh; }
+  [data-8b-live] #depths .m-well > g:nth-of-type(14) > path { animation-timeline: --depths-t2; animation-range: cover 54.75vh cover 57.75vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(12) > path { animation-timeline: --depths-t3; animation-range: cover 46.25vh cover 49.25vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(13) > path { animation-timeline: --depths-t3; animation-range: cover 50.5vh cover 53.5vh; }
+  [data-8b-live] #depths .m-well-3 > g:nth-of-type(14) > path { animation-timeline: --depths-t3; animation-range: cover 54.75vh cover 57.75vh; }
+  [data-8b-live] #depths { timeline-scope: --depths-t1, --depths-t2, --depths-t3; }
+  [data-8b-live] #depths .depths__list > li:nth-of-type(1) > .depths__hang { animation-timeline: --depths-t1; }
+  [data-8b-live] #depths .depths__list > li:nth-of-type(2) > .depths__hang { animation-timeline: --depths-t2; }
+  [data-8b-live] #depths .depths__list > li:nth-of-type(3) > .depths__hang { animation-timeline: --depths-t3; }
+}
+}

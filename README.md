@@ -68,10 +68,10 @@ No agent? Click **[Use this template](https://github.com/new?template_name=cowor
 No. As shipped it checks only that a name is typed and the email looks valid, shows a thank-you line, empties the fields and sends nothing. To make it live, hook it to Formspree, or to Netlify Forms on Netlify. With no form service, delete the form and its code but leave the email link. Its thank-you line promises a reply within a day, so make that true.
 
 **Can this coworking website template take payments or bookings?**  
-No. There is no checkout, availability calendar or member login. The Book a day button in the bar and the Book a day pass button on the first screen link to the plans section, while the three plan buttons and the Save a seat links go to the visit section. Point each at your booking tool or checkout address.
+No. There is no checkout, availability calendar or member login. The Book a day button in the bar and the Book a day pass button on the first screen link to the plans section, while the three plan buttons and the Save a seat links go to the visit section. Point each at your booking tool or checkout address. The repository's nextjs folder also holds the page as a [React website template on GitHub](https://8b.com/templates/free-react/), free under MIT, fetched alone with degit.
 
 **Is there a coworking website design prompt I can paste into an AI tool?**  
-Yes, a full one sits below on this page. Paste it into Lovable, v0 or Bolt to build from scratch, or into Claude Code, Codex or Cursor; Base44 can take [the demo address as a starting point](https://8b.com/templates/for-base44/). To work from this file instead, copy index.html and AGENTS.md to a fresh directory, aim the agent at it and give it the short prompt. Hand over the files, not a link.
+Yes, a full one sits below on this page. Paste it into Lovable, v0 or Bolt to build from scratch, or into Claude Code, Codex or Cursor; Base44 can take the demo address as a starting point, as the page on [Base44 templates](https://8b.com/templates/for-base44/) shows. To work from this file instead, copy index.html and AGENTS.md to a fresh directory, aim the agent at it and give it the short prompt. Hand over the files, not a link.
 
 ## Is it the right base?
 
@@ -81,6 +81,15 @@ Choose it when you sell how each floor sounds: a roof for calls, a long room for
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/coworking-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

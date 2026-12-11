@@ -1,0 +1,19 @@
+/* section:plans: from the HTML version's <style data-8b-part="section:plans"> block */
+@layer template.sections {
+#plans { padding-block: 7rem; background: var(--color-4); }
+#plans .plans__head { display: grid; gap: 1.3rem; max-width: 42rem; margin-bottom: 3.5rem; }
+#plans .plans__head p { color: var(--color-3); }
+#plans .plans__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; }
+#plans .plans__item { display: grid; grid-template-rows: auto 1fr; gap: 1.8rem; }
+#plans .plan__well { width: 100%; height: auto; aspect-ratio: 1; }
+#plans .plans__body { display: grid; gap: 1rem; align-content: start; justify-items: start; }
+#plans .plans__price { font-family: var(--font-1); font-size: clamp(2.2rem, 3.4vw, 3rem); font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+#plans .plans__price small { font-family: var(--font-2); font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--color-3); }
+#plans .plans__features { display: grid; gap: .45rem; padding-left: 1.1rem; list-style: disc; color: var(--color-3); }
+#plans .plans__body .m-btn, #plans .plans__body .m-btn-2 { margin-top: .6rem; }
+@media (max-width: 899px) {
+  #plans .plans__list { grid-template-columns: 1fr; gap: 3.5rem; }
+  #plans .plans__item { grid-template-columns: 9rem minmax(0, 1fr); grid-template-rows: auto; gap: 1.4rem; align-items: start; }
+}
+@media (max-width: 759px) { #plans { padding-block: 5rem; } }
+}

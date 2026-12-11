@@ -1,0 +1,9 @@
+/* section:footer: from the HTML version's <style data-8b-part="section:footer"> block */
+@layer template.sections {
+#footer { padding-block: 4rem 2rem; background: var(--color-2); color: var(--color-4); overflow: hidden; }
+#footer .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+#footer .footer__links { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; }
+#footer .footer__word { margin-top: 3rem; font-family: var(--font-1); font-weight: 600; letter-spacing: -.05em; line-height: .8; font-size: min(30vw, calc((100vw - 6vw) / (var(--len) * .54))); }
+#footer .footer__fine { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: color-mix(in oklab, var(--color-4) 75%, var(--color-2)); }
+#footer :focus-visible { outline-color: var(--color-4); }
+}

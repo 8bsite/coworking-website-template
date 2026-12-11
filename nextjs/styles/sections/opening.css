@@ -1,0 +1,41 @@
+/* section:opening: from the HTML version's <style data-8b-part="section:opening"> block */
+@layer template.sections {
+#opening { position: relative; }
+#opening .opening__stage { position: sticky; top: 0; height: 100vh; overflow: clip; background: var(--color-1); }
+#opening .opening__well { position: absolute; right: -6vw; top: -10vh; width: 64vw; height: 120vh; overflow: visible; }
+#opening .opening__well .m-well__band { transform-box: view-box; transform-origin: 77% 36.4%; }
+#opening .opening__figure { position: absolute; left: 39vw; bottom: 0; height: 64vh; aspect-ratio: 4 / 5; mix-blend-mode: multiply; }
+#opening .opening__figure-move { width: 100%; height: 100%; }
+#opening .opening__figure img { object-position: 61% 60%; }
+#opening .opening__first { position: relative; margin-top: -100vh; min-height: 100vh; display: grid; align-content: center; padding-block: 7.5rem 4rem; }
+#opening .opening__copy { max-width: 37rem; }
+#opening .opening__title { max-width: 9.5em; }
+#opening .opening__lede { margin-top: 1.6rem; max-width: 27rem; color: var(--color-3); }
+#opening .opening__actions { margin-top: 2.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+#opening .opening__second { position: relative; min-height: 100vh; display: grid; align-content: center; padding-block: 8rem 5rem; background: var(--color-7); color: var(--color-4); }
+#opening .opening__statement { max-width: 15em; font-size: clamp(2.5rem, 5.6vw, 5.4rem); }
+#opening .opening__note { margin-top: 2rem; max-width: 33rem; }
+#opening .opening__depths { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: .8rem 2.4rem; }
+#opening .opening__depths a { font-family: var(--font-1); font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 500; letter-spacing: -.02em; }
+#opening .opening__second :focus-visible { outline-color: var(--color-4); }
+@media (max-width: 759px) {
+  #opening .opening__well { right: -14vw; top: 1vh; width: 128vw; height: 60vh; }
+  #opening .opening__figure { left: 0; top: 21vh; bottom: auto; height: 31vh; }
+  #opening .opening__first { align-content: end; padding-block: 52vh 2.2rem; }
+  #opening .opening__title { font-size: clamp(2.6rem, 12.4vw, 3.6rem); }
+  #opening .opening__lede { margin-top: 1rem; font-size: 1.05rem; }
+  #opening .opening__actions { margin-top: 1.3rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #opening .opening__well .m-well__band { animation: opening-unfold .9s cubic-bezier(.16,.8,.24,1) calc((1 - var(--well-d)) * .25s) backwards, opening-breathe 6s ease-in-out calc(1.2s + var(--well-d) * 1.8s) infinite; }
+  #opening[data-offscreen] .opening__well .m-well__band { animation-play-state: paused; }
+  #opening .opening__figure { animation: opening-settle 1s cubic-bezier(.2,.75,.2,1) backwards; }
+  #opening .opening__title { animation: opening-lift .9s cubic-bezier(.2,.75,.2,1) backwards; }
+  #opening .opening__lede, #opening .opening__actions { animation: opening-arrive .8s cubic-bezier(.2,.75,.2,1) .2s backwards; }
+  @keyframes opening-unfold { from { scale: .82; } }
+  @keyframes opening-breathe { 50% { scale: 1.055; } }
+  @keyframes opening-settle { from { scale: 1.06; } }
+  @keyframes opening-lift { from { translate: 0 .3em; } }
+  @keyframes opening-arrive { from { translate: 0 1rem; opacity: 0; } }
+}
+}
