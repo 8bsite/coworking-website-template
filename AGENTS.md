@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Isoline` is 7.
 - The colour fields, posters, dial, rules well and contour map are SVG and CSS, not images: the three depth colours (orange, blue, violet) come from the :root colour variables, so recolour them there.
 - The scene scripts read `.opening__stage`, `.opening__well`, `.m-well__band` and `.opening__figure` (opening), `.day__list` and `.day__row` (day) and `.rules__row` (rules): keep these classes.
@@ -48,10 +48,10 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the menu button cannot open the overlay, and the top bar links are hidden below 1000 px wide; only Depths, Rooms, Plans and Visit stay reachable, in the opening and the footer. The day, Rules and Members have no other link: add them to the footer if the page must work without scripts.
-- Without scroll-driven animation support (Firefox today) the scroll motion is off and each section shows its finished layout, while the opening still unfolds on load and its bands keep breathing; with reduced motion on, the page is complete and still. In both cases the dial in the day keeps one set of colours and no schedule row is marked as the current one.
+- Without scroll-driven animation support (older browsers) the scroll motion is off and each section shows its finished layout, while the opening still unfolds on load and its bands keep breathing; with reduced motion on, the page is complete and still. In both cases the dial in the day keeps one set of colours and no schedule row is marked as the current one.
 - The three posters in depths and the three plans are timed one by one in the motion CSS through :nth-of-type rules, as are the nine bar rows of the rules well and the bands of each colour field, and the three rules sit at the well's three depths: keep three posters, rules and plans, or a new one gets no motion or place of its own until its rules are added.
 - The map in visit is a drawing, not a real map: add a link to your map service if visitors need directions.
 - Faces that overlap the middle of a colour field take its tint (photos are printed with multiply).
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Isoline left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Isoline left only in class names.
