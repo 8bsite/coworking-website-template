@@ -21,7 +21,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - Person photos are printed with multiply onto the fields: use photos on a white or very light ground, or the background will show as a box.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #eceeef (page background), `--color-2` #14171b (text, buttons, print clips, footer), `--color-3` #4a5059 (secondary text), `--color-4` #fbfcfc (members and plans grounds, prints, badges), `--color-5` #d3d6d9 (grey gradient ground behind the three hanging posters), `--color-6` #93d9e4 (aqua rim of blue fields, hover rings), `--color-7` #155386 (deep blue Flow fields, second hero screen, event rows), `--color-8` #f6d88c (pale yellow rim of orange fields), `--color-9` #e2580e (orange core of Shallow fields), `--color-10` #cdbef2 (lilac rim of Deep fields), `--color-11` #8b3887 (plum core of Deep fields, fading to lilac); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
